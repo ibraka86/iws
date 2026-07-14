@@ -57,4 +57,32 @@
       <priority>0.80</priority>
    </url>
 
+   <url>
+      <loc>https://izradawebstranice.ba/baza-znanja/</loc>
+      <lastmod>2026-07-14</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.70</priority>
+   </url>
+
+   <url>
+      <loc>https://izradawebstranice.ba/baza-znanja/koliko-kosta-izrada-web-stranice-u-bih/</loc>
+      <lastmod>2026-07-14</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.60</priority>
+   </url>
+
+   <url>
+      <loc>https://izradawebstranice.ba/baza-znanja/wordpress-vs-wix-vs-shopify/</loc>
+      <lastmod>2026-07-14</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.60</priority>
+   </url>
+
+   <url>
+      <loc>https://izradawebstranice.ba/baza-znanja/sta-je-core-web-vitals/</loc>
+      <lastmod>2026-07-14</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.60</priority>
+   </url>
+
 </urlset>

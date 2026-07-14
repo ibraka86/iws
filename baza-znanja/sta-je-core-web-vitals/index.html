@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Šta je Core Web Vitals i Zašto Utiče na Google Rangiranje? | Baza Znanja</title>
+    <meta name="description" content="Objašnjavamo tri Core Web Vitals metrike (LCP, INP, CLS) koje Google koristi da ocijeni brzinu i stabilnost sajta, i kako da ih realno popravite.">
+
+    <link rel="canonical" href="https://izradawebstranice.ba/baza-znanja/sta-je-core-web-vitals/" />
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Šta je Core Web Vitals i Zašto Utiče na Google Rangiranje?">
+    <meta property="og:description" content="Tri metrike koje Google koristi da ocijeni brzinu i stabilnost vašeg sajta, objašnjeno jednostavno.">
+    <meta property="og:image" content="https://izradawebstranice.ba/social-share.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B364LKSGSK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B364LKSGSK');
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Šta je Core Web Vitals i Zašto Utiče na Google Rangiranje?",
+          "description": "Tri Core Web Vitals metrike koje Google koristi da ocijeni brzinu i stabilnost sajta, objašnjeno jednostavno.",
+          "author": { "@type": "Organization", "name": "Izrada Web Stranica BiH", "url": "https://izradawebstranice.ba/" },
+          "publisher": { "@type": "Organization", "name": "Izrada Web Stranica BiH", "url": "https://izradawebstranice.ba/", "logo": { "@type": "ImageObject", "url": "https://izradawebstranice.ba/icon.png" } },
+          "datePublished": "2026-07-14",
+          "dateModified": "2026-07-14",
+          "mainEntityOfPage": "https://izradawebstranice.ba/baza-znanja/sta-je-core-web-vitals/",
+          "image": "https://izradawebstranice.ba/social-share.png"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Početna", "item": "https://izradawebstranice.ba/" },
+            { "@type": "ListItem", "position": 2, "name": "Baza Znanja", "item": "https://izradawebstranice.ba/baza-znanja/" },
+            { "@type": "ListItem", "position": 3, "name": "Šta je Core Web Vitals", "item": "https://izradawebstranice.ba/baza-znanja/sta-je-core-web-vitals/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Da li loš Core Web Vitals rezultat automatski znači lošu poziciju na Googleu?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Ne direktno i drastično, ali je jedan od faktora rangiranja. Veći efekat ima na korisničko iskustvo — spor sajt gubi posjetioce prije nego što uopšte vide sadržaj, što dodatno šteti pozicijama kroz ponašanje korisnika." }
+            },
+            {
+              "@type": "Question",
+              "name": "Kako mogu besplatno provjeriti Core Web Vitals svog sajta?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Google PageSpeed Insights (pagespeed.web.dev) je besplatan alat koji unosom URL-a odmah pokazuje sve tri metrike i konkretne prijedloge za popravku." }
+            },
+            {
+              "@type": "Question",
+              "name": "Da li teške slike najviše utiču na Core Web Vitals?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Kod većine sajtova, da — velike neoptimizovane slike su najčešći uzrok lošeg LCP rezultata jer sadržaj koji korisnik prvo vidi (obično hero slika) najduže čeka na učitavanje." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bordo-main: #8B0A1A; --bordo-dark: #6B0814; --bordo-light: #A61C2B; --ljubicasta: #9B59B6;
+            --bg-body: #ffffff; --text-dark: #111111; --text-gray: #555555;
+            --glass-bg: rgba(255, 255, 255, 0.95); --glass-card: rgba(255, 255, 255, 0.9); --glass-border: rgba(0, 0, 0, 0.05);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--text-dark); background-color: var(--bg-body); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-weight: 800; line-height: 1.25; color: var(--text-dark); }
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+        .red-text { color: var(--bordo-main); }
+        .gradient-text { background: linear-gradient(90deg, var(--bordo-main), var(--ljubicasta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .section-padding { padding: 6rem 1rem; position: relative; z-index: 2; }
+        .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 5; padding-left: 1rem; padding-right: 1rem; }
+
+        header { position: sticky; top: 1.5rem; z-index: 1000; width: 90%; max-width: 1150px; margin: 0 auto; border-radius: 50px; background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+        .nav-container { padding: 0.7rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--bordo-main), var(--bordo-light)); color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(139, 10, 26, 0.3); }
+        .logo-text-col { display: flex; flex-direction: column; line-height: 1; }
+        .logo-main { font-size: 1.2rem; font-weight: 800; color: var(--text-dark); text-transform: uppercase; letter-spacing: -0.5px; }
+        .logo-sub { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--bordo-main); margin-top: -2px; }
+        nav ul.desktop-menu { display: flex; gap: 2rem; align-items: center; }
+        nav a.nav-link { color: var(--text-dark); font-weight: 600; font-size: 0.95rem; position: relative; padding: 15px 0; }
+        nav a.nav-link:hover, nav a.nav-link.current { color: var(--bordo-main); }
+        .mega-dropdown-parent { position: relative; }
+        .mega-dropdown-parent::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 20px; background: transparent; }
+        .dropdown-menu { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: white; width: 300px; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.12); z-index: 900; border-top: 4px solid var(--bordo-main); padding: 1rem; opacity: 0; transition: all 0.3s ease; }
+        .mega-dropdown-parent:hover .dropdown-menu { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+        .dropdown-link { display: block; padding: 0.8rem; color: var(--text-gray); font-weight: 500; border-radius: 8px; }
+        .dropdown-link:hover { background: #f3e8ff; color: var(--bordo-main); padding-left: 1.2rem; }
+        .cta-button { display: inline-block; padding: 0.75rem 1.8rem; border-radius: 50px; color: white; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; background: linear-gradient(90deg, var(--bordo-main) 0%, var(--ljubicasta) 100%); box-shadow: 0 5px 15px rgba(139, 10, 26, 0.3); border: none; cursor: pointer; transition: 0.4s; }
+        .cta-button:hover { box-shadow: 0 8px 25px rgba(155, 89, 182, 0.4); transform: translateY(-2px); }
+        .mobile-menu-btn { display: none; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: var(--text-dark); }
+
+        #global-boxes-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; background-color: var(--bg-body); pointer-events: none; }
+        .boxes-core-wrapper { position: absolute; top: 50%; left: 50%; width: 150vw; height: 150vh; display: flex; flex-wrap: wrap; transform: translate(-50%, -50%) skewX(-48deg) skewY(14deg) scale(0.675); pointer-events: auto; }
+        .box-row-cell { width: 4rem; height: 2rem; border-left: 1px solid rgba(0,0,0,0.06); border-bottom: 1px solid rgba(0,0,0,0.06); position: relative; transition: background-color 0s; }
+        .box-row-cell svg { position: absolute; top: -10px; left: -10px; width: 1.5rem; height: 1rem; opacity: 0; pointer-events: none; color: var(--bordo-main); transition: opacity 0.3s; }
+        .box-row-cell:hover svg { opacity: 1; }
+        .transparent-section { background-color: transparent; }
+
+        .breadcrumb-bar { padding: 7.5rem 1rem 0; font-size: 0.85rem; color: #888; }
+        .breadcrumb-bar a { color: #888; }
+        .breadcrumb-bar a:hover { color: var(--bordo-main); }
+
+        .article-hero { padding: 1.5rem 1rem 3rem; text-align: center; }
+        .floating-badge { display: inline-flex; align-items: center; padding: 0.5rem 1rem; background: white; border: 1px solid var(--ljubicasta); border-radius: 50px; color: var(--text-dark); font-weight: 700; font-size: 0.85rem; margin-bottom: 1.5rem; box-shadow: 0 5px 15px rgba(155, 89, 182, 0.2); }
+        .article-hero h1 { font-size: 2.6rem; max-width: 800px; margin: 0 auto 1rem; }
+        .article-hero .dek { font-size: 1.15rem; color: #666; max-width: 640px; margin: 0 auto 1.5rem; }
+        .meta-line { font-size: 0.85rem; color: #999; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+
+        .article-prose { max-width: 700px; margin: 0 auto; }
+        .article-prose h2 { font-size: 1.6rem; margin: 3rem 0 1.2rem; }
+        .article-prose h3 { font-size: 1.15rem; margin: 1.8rem 0 0.8rem; color: var(--bordo-main); }
+        .article-prose p { color: #444; font-size: 1.02rem; margin-bottom: 1.3rem; }
+        .article-prose ul.plain-list { list-style: none; margin: 1.2rem 0; padding: 0; }
+        .article-prose ul.plain-list li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 0.8rem; color: #444; }
+        .article-prose ul.plain-list i { color: var(--bordo-main); margin-top: 5px; }
+        .article-prose a.inline-link { color: var(--bordo-main); font-weight: 700; }
+        .article-prose a.inline-link:hover { color: var(--ljubicasta); }
+
+        .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin: 1.5rem 0 2rem; }
+        .metric-card { background: var(--glass-card); border: 1px solid #eee; border-radius: 14px; padding: 1.5rem; }
+        .metric-card .m-abbr { font-size: 1.6rem; font-weight: 800; color: var(--bordo-main); margin-bottom: 0.3rem; }
+        .metric-card .m-full { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: #999; font-weight: 700; margin-bottom: 0.8rem; }
+        .metric-card .m-target { font-size: 0.85rem; color: #2e7d32; font-weight: 700; margin-bottom: 0.5rem; }
+        .metric-card .m-desc { font-size: 0.88rem; color: #666; }
+
+        .callout { background: #fff5f7; border-left: 4px solid var(--bordo-main); border-radius: 12px; padding: 1.6rem 1.8rem; margin: 2.2rem 0; }
+        .callout h4 { font-size: 1.02rem; margin-bottom: 0.6rem; color: var(--bordo-main); }
+        .callout ul { padding: 0; margin: 0; }
+        .callout li { font-size: 0.94rem; color: #444; margin-bottom: 0.5rem; padding-left: 1.2rem; position: relative; }
+        .callout li::before { content: "→"; position: absolute; left: 0; color: var(--bordo-main); font-weight: 700; }
+
+        .faq-item { margin-bottom: 1rem; border: 1px solid #eee; border-radius: 12px; background: var(--glass-card); backdrop-filter: blur(5px); overflow: hidden; transition: 0.3s; }
+        .faq-question { padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .faq-question h3 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text-dark); transition: 0.3s; }
+        .faq-item.active-item { border-color: var(--bordo-main); box-shadow: 0 5px 15px rgba(139, 10, 26, 0.05); }
+        .faq-item.active-item .faq-question { background: #fff5f7; }
+        .faq-item.active-item .faq-question h3 { color: var(--bordo-main); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s; padding: 0 1.5rem; color: #666; }
+        .faq-answer.active { padding: 1.5rem; border-top: 1px solid #f0f0f0; }
+
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .related-card { background: var(--glass-card); border: 1px solid #eee; border-radius: 14px; padding: 1.4rem; transition: 0.3s; }
+        .related-card:hover { border-color: var(--bordo-main); transform: translateY(-4px); }
+        .related-card span { font-size: 0.72rem; text-transform: uppercase; color: var(--ljubicasta); font-weight: 700; letter-spacing: 0.05em; }
+        .related-card h4 { font-size: 1rem; margin-top: 0.5rem; color: var(--text-dark); }
+
+        .prefooter-section { background: #1a1a1a; background-image: radial-gradient(circle at 100% 0%, #2c1e30 0%, #1a1a1a 50%); padding: 5rem 1rem; margin-top: 5rem; position: relative; border-bottom: 1px solid #333; }
+        .prefooter-content { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+        .pf-text h2 { color: white; font-size: 2.5rem; margin-bottom: 1rem; }
+        .gradient-text-light { background: linear-gradient(90deg, #9B59B6, #D2B4DE); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .pf-text p { color: #aaa; font-size: 1.1rem; max-width: 600px; }
+        .pf-button { display: inline-flex; align-items: center; gap: 10px; padding: 1rem 2.5rem; background: linear-gradient(135deg, #8B0A1A, #9B59B6); color: white; font-weight: 700; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 30px rgba(155, 89, 182, 0.3); transition: 0.3s; }
+        .pf-button:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(155, 89, 182, 0.5); }
+
+        footer { background: #111; color: #bbb; padding: 5rem 1rem 1rem; font-size: 0.95rem; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 3rem; margin-bottom: 4rem; }
+        .footer-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 1.5rem; }
+        .f-logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #8B0A1A, #9B59B6); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .f-logo-text { display: flex; flex-direction: column; line-height: 1; }
+        .f-main { font-size: 1.1rem; font-weight: 800; color: white; text-transform: uppercase; }
+        .f-sub { font-family: 'Dancing Script', cursive; font-size: 1rem; color: #9B59B6; }
+        .footer-desc { margin-bottom: 1.5rem; line-height: 1.6; }
+        .social-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .social-links a { width: 38px; height: 38px; background: #222; color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: 0.3s; font-size: 1.1rem; text-decoration: none; }
+        .social-links a:not(.chat-icon):hover { background: #9B59B6; transform: translateY(-3px); }
+        .chat-icon.whatsapp:hover { background: #25D366; transform: translateY(-3px); }
+        .chat-icon.viber:hover { background: #7360f2; transform: translateY(-3px); }
+        .chat-icon.telegram:hover { background: #0088cc; transform: translateY(-3px); }
+        footer h4 { color: white; font-size: 1.1rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 10px; }
+        footer h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 2px; background: #9B59B6; }
+        footer ul li { margin-bottom: 0.8rem; }
+        footer ul a { color: #bbb; transition: 0.3s; text-decoration: none; }
+        footer ul a:hover { color: #9B59B6; padding-left: 5px; }
+        .contact-list li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+        .contact-list i { color: #9B59B6; margin-top: 4px; }
+        .contact-list a:hover { color: white; padding-left: 0; }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 2rem; text-align: center; opacity: 0.6; font-size: 0.85rem; }
+
+        @media (max-width: 991px) {
+            .article-hero h1 { font-size: 1.9rem; }
+            nav ul.desktop-menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 0 0 16px 16px; flex-direction: column; align-items: flex-start; z-index: 2000; }
+            nav ul.desktop-menu.mobile-active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .mega-dropdown-parent:hover .dropdown-menu { display: none; }
+            .dropdown-menu { position: static !important; width: 100% !important; display: none; opacity: 1 !important; visibility: visible !important; transform: none !important; box-shadow: none !important; background: #f9f9f9 !important; padding-left: 20px !important; }
+            .dropdown-menu.active { display: block !important; }
+            .prefooter-content { flex-direction: column; text-align: center; }
+            .pf-text { margin-bottom: 1.5rem; }
+            .pf-text h2 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon"><i class="fas fa-laptop-code"></i></div>
+                <div class="logo-text-col">
+                    <span class="logo-main">Izrada <span class="red-text">Web</span></span>
+                    <span class="logo-sub">stranice</span>
+                </div>
+            </a>
+            <nav>
+                <ul class="desktop-menu" id="mainNav">
+                    <li><a href="/" class="nav-link">Početna</a></li>
+                    <li class="mega-dropdown-parent">
+                        <a href="/#usluge" class="nav-link">Usluge <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 4px; color: var(--ljubicasta);"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="/izrada-wordpress-stranice/" class="dropdown-link">Izrada WordPress stranice</a>
+                            <a href="/izrada-web-shopa/" class="dropdown-link">Izrada online prodavnice</a>
+                            <a href="/seo-optimizacija/" class="dropdown-link">SEO Optimizacija & Pozicioniranje</a>
+                            <a href="/redizajn/" class="dropdown-link">Redizajn web stranice</a>
+                            <a href="/odrzavanje/" class="dropdown-link">Održavanje & Sigurnost</a>
+                            <a href="/izrada-aplikacije/" class="dropdown-link">Mobilne aplikacije</a>
+                        </div>
+                    </li>
+                    <li><a href="/#portfolio" class="nav-link">Radovi</a></li>
+                    <li><a href="/#o-nama" class="nav-link">O Nama</a></li>
+                    <li><a href="/baza-znanja/" class="nav-link current">Baza znanja</a></li>
+                    <li><a href="/kontakt/" class="nav-link">Kontakt</a></li>
+                    <li><a href="/kontakt/" class="cta-button">Cijena Izrade</a></li>
+                </ul>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <div id="global-boxes-bg"><div class="boxes-core-wrapper" id="boxes-grid"></div></div>
+
+    <div class="breadcrumb-bar">
+        <div class="container" style="padding-left:0; padding-right:0;">
+            <a href="/">Početna</a> / <a href="/baza-znanja/">Baza znanja</a> / <span>Šta je Core Web Vitals</span>
+        </div>
+    </div>
+
+    <section class="article-hero">
+        <div class="container">
+            <div class="floating-badge"><i class="fas fa-gauge-high" style="color:var(--bordo-main); margin-right:6px;"></i> SEO Edukacija</div>
+            <h1>Šta je <span class="gradient-text">Core Web Vitals</span> i Zašto Je Bitan?</h1>
+            <p class="dek">Google mjeri koliko je vaš sajt brz i stabilan kroz tri konkretne metrike. Evo šta zapravo mjere i kako da ih realno popravite, ne samo teoretski razumijete.</p>
+            <div class="meta-line">
+                <span><i class="fas fa-clock"></i> 6 min čitanja</span>
+                <span><i class="fas fa-calendar"></i> Ažurirano 2026.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding transparent-section" style="padding-top: 1rem;">
+        <div class="container article-prose">
+
+            <p>Core Web Vitals je skup od tri metrike koje Google koristi da izmjeri stvarno korisničko iskustvo na sajtu — ne teoretsku brzinu servera, nego ono što posjetilac zaista osjeti dok čeka da se stranica učita i postane upotrebljiva. Od 2021. godine, ovo je zvanično jedan od faktora Google rangiranja, što znači da spor sajt ne gubi samo posjetioce nego i poziciju u pretrazi.</p>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="m-abbr">LCP</div>
+                    <div class="m-full">Largest Contentful Paint</div>
+                    <div class="m-target">Cilj: ispod 2.5s</div>
+                    <div class="m-desc">Koliko brzo se učita najveći vidljivi element na ekranu (obično hero slika ili naslov).</div>
+                </div>
+                <div class="metric-card">
+                    <div class="m-abbr">INP</div>
+                    <div class="m-full">Interaction to Next Paint</div>
+                    <div class="m-target">Cilj: ispod 200ms</div>
+                    <div class="m-desc">Koliko brzo sajt reaguje kada korisnik klikne dugme ili unese tekst.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="m-abbr">CLS</div>
+                    <div class="m-full">Cumulative Layout Shift</div>
+                    <div class="m-target">Cilj: ispod 0.1</div>
+                    <div class="m-desc">Koliko se elementi "pomjeraju" tokom učitavanja (npr. dugme skoči dok kliknete drugo).</div>
+                </div>
+            </div>
+
+            <h2>Zašto se LCP najčešće kvari</h2>
+            <p>Kod velike većine sajtova koje pregledamo, najveći uzrok lošeg LCP rezultata su neoptimizovane slike — velike fotografije u punoj rezoluciji učitane bez kompresije, bez modernih formata poput WebP i bez <code>width</code>/<code>height</code> atributa koji browseru unaprijed kažu koliko prostora da rezerviše. Rješenje nije skupo: kompresija slika i lijeno učitavanje (lazy loading) za sve osim prve vidljive slike obično donese vidljivo poboljšanje.</p>
+
+            <h2>Šta uzrokuje loš CLS</h2>
+            <p>Layout shift se najčešće dešava kada se slike ili reklame učitaju nakon što je tekst već prikazan, pa gurnu sadržaj naniže baš dok korisnik pokušava kliknuti nešto. Rješava se rezervisanjem prostora za sliku prije nego što se učita, i izbjegavanjem umetanja dinamičkog sadržaja iznad postojećeg teksta.</p>
+
+            <h2>Kako popraviti INP</h2>
+            <p>Ovo obično nije problem dizajna nego koda — prevelik JavaScript koji blokira glavnu nit browsera dok se izvršava. Učitavanje nepotrebnih biblioteka (analitika, chat widgeti, animacije) koje sajt zapravo ne treba za osnovnu funkciju je čest krivac. Svaki dodatni skript koji se učitava "sinhrono" u <code>&lt;head&gt;</code> odgađa trenutak kada stranica postane zaista interaktivna.</p>
+
+            <div class="callout">
+                <h4>Brza provjera prije nego pozovete developera</h4>
+                <ul>
+                    <li>Otvorite <strong>PageSpeed Insights</strong> (pagespeed.web.dev) i unesite URL sajta</li>
+                    <li>Pogledajte "Mobile" rezultat prvo — Google prvenstveno indeksira mobilnu verziju</li>
+                    <li>Fokusirajte se na prvih 2-3 predložena poboljšanja, ne na sve odjednom</li>
+                    <li>Ponovite mjerenje nakon svake promjene da vidite stvaran efekat</li>
+                </ul>
+            </div>
+
+            <p>Core Web Vitals nije nešto što se popravlja jednom i zaboravi — svaka nova slika ili plugin dodan na sajt može ga ponovo pogoršati. Zato je <a href="/odrzavanje/" class="inline-link">redovno održavanje</a> sajta jednako bitno kao i početna izrada, a temeljna <a href="/seo-optimizacija/" class="inline-link">SEO optimizacija</a> uvijek uključuje ove metrike kao polaznu tačku, ne naknadnu ideju.</p>
+
+            <h2>Česta pitanja</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Da li loš Core Web Vitals rezultat automatski znači lošu poziciju na Googleu?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p style="padding-bottom:1.5rem;">Ne direktno i drastično, ali je jedan od faktora rangiranja. Veći efekat ima na korisničko iskustvo — spor sajt gubi posjetioce prije nego što uopšte vide sadržaj, što dodatno šteti pozicijama kroz ponašanje korisnika.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Kako mogu besplatno provjeriti Core Web Vitals svog sajta?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p style="padding-bottom:1.5rem;">Google PageSpeed Insights (pagespeed.web.dev) je besplatan alat koji unosom URL-a odmah pokazuje sve tri metrike i konkretne prijedloge za popravku.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Da li teške slike najviše utiču na Core Web Vitals?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p style="padding-bottom:1.5rem;">Kod većine sajtova, da — velike neoptimizovane slike su najčešći uzrok lošeg LCP rezultata jer sadržaj koji korisnik prvo vidi (obično hero slika) najduže čeka na učitavanje.</p>
+                </div>
+            </div>
+
+            <h2>Pročitajte i</h2>
+            <div class="related-grid">
+                <a href="/baza-znanja/koliko-kosta-izrada-web-stranice-u-bih/" class="related-card">
+                    <span>Cijene i Budžet</span>
+                    <h4>Koliko Košta Izrada Web Stranice u BiH?</h4>
+                </a>
+                <a href="/baza-znanja/wordpress-vs-wix-vs-shopify/" class="related-card">
+                    <span>Poređenje Platformi</span>
+                    <h4>WordPress vs Wix vs Shopify: Šta Izabrati?</h4>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="prefooter-section">
+        <div class="container prefooter-content">
+            <div class="pf-text">
+                <h2>Sajt Vam Se <span class="gradient-text-light">Sporo Učitava?</span></h2>
+                <p>Uradimo besplatnu brzu provjeru vašeg sajta i pokažemo tačno šta usporava učitavanje.</p>
+            </div>
+            <div class="pf-cta">
+                <a href="/kontakt/" class="pf-button">Zatražite Provjeru <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="f-col-brand">
+                    <a href="/" class="footer-logo">
+                        <div class="f-logo-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="f-logo-text">
+                            <span class="f-main">Izrada <span style="color:#9B59B6;">Web</span></span>
+                            <span class="f-sub">stranice</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">Profesionalna agencija za web dizajn i digitalni marketing. Vaš partner za online uspjeh u BiH.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/38762514296" target="_blank" class="chat-icon whatsapp" title="Pišite na WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="viber://chat?number=%2B38762514296" target="_blank" class="chat-icon viber" title="Pišite na Viber"><i class="fab fa-viber"></i></a>
+                        <a href="https://t.me/ibrakaa" target="_blank" class="chat-icon telegram" title="Pišite na Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+                <div class="f-col-links">
+                    <h4>Naše Usluge</h4>
+                    <ul>
+                        <li><a href="/izrada-wordpress-stranice/">Izrada WordPress Stranica</a></li>
+                        <li><a href="/izrada-web-shopa/">Izrada Web Shopa</a></li>
+                        <li><a href="/seo-optimizacija/">SEO Optimizacija</a></li>
+                        <li><a href="/redizajn/">Redizajn Web Stranica</a></li>
+                        <li><a href="/izrada-aplikacije/">Mobilne Aplikacije</a></li>
+                        <li><a href="/odrzavanje/">Održavanje Sajtova</a></li>
+                    </ul>
+                </div>
+                <div class="f-col-links">
+                    <h4>Kompanija</h4>
+                    <ul>
+                        <li><a href="/#portfolio">Naši Radovi</a></li>
+                        <li><a href="/#proces">Proces Izrade</a></li>
+                        <li><a href="/#faq">Česta Pitanja</a></li>
+                        <li><a href="/baza-znanja/">Baza znanja</a></li>
+                        <li><a href="/kontakt/">Kontakt</a></li>
+                        <li><a href="#">Politika Privatnosti</a></li>
+                    </ul>
+                </div>
+                <div class="f-col-contact">
+                    <h4>Kontaktirajte Nas</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Terezija BB, Sarajevo 71000</span></li>
+                        <li><i class="fas fa-phone-alt"></i><a href="tel:+38762514296">+387 62 514 296</a></li>
+                        <li><i class="fas fa-envelope"></i><a href="mailto:info@izradawebstranice.ba">info@izradawebstranice.ba</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Izrada Web Stranica BiH. Sva prava zadržana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() { document.getElementById('mainNav').classList.toggle('mobile-active'); }
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownToggle = document.querySelector('.mega-dropdown-parent > a');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            if (dropdownToggle && dropdownMenu) {
+                dropdownToggle.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 991) {
+                        e.preventDefault();
+                        dropdownMenu.classList.toggle('active');
+                        this.classList.toggle('active-arrow');
+                    }
+                });
+            }
+        });
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            item.classList.toggle('active-item');
+            answer.classList.toggle('active');
+            if(answer.classList.contains('active')) {
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                if(icon) icon.style.transform = "rotate(180deg)";
+            } else {
+                answer.style.maxHeight = 0;
+                if(icon) icon.style.transform = "rotate(0deg)";
+            }
+        }
+        function initBoxes(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const colors = ["rgba(139, 10, 26, 0.5)", "rgba(155, 89, 182, 0.5)", "rgba(255, 105, 180, 0.5)", "rgba(255, 160, 122, 0.5)"];
+            const getRandomColor = () => colors[Math.floor(Math.random() * colors.length)];
+            const boxSize = 40;
+            const cols = Math.ceil(container.offsetWidth / boxSize);
+            const rows = Math.ceil(container.offsetHeight / boxSize);
+            container.style.display = 'grid';
+            container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            container.innerHTML = '';
+            for (let i = 0; i < rows * cols; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('box-row-cell');
+                if (Math.random() > 0.6) cell.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6" /></svg>`;
+                cell.addEventListener('mouseenter', () => { cell.style.backgroundColor = getRandomColor(); cell.style.transition = '0s'; });
+                cell.addEventListener('mouseleave', () => { cell.style.backgroundColor = 'transparent'; cell.style.transition = 'background-color 1s ease'; });
+                container.appendChild(cell);
+            }
+        }
+        window.addEventListener('load', () => { initBoxes('boxes-grid'); });
+        window.addEventListener('resize', () => { setTimeout(() => { initBoxes('boxes-grid'); }, 250); });
+    </script>
+</body>
+</html>
