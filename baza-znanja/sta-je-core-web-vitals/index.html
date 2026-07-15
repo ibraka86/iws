@@ -55,7 +55,7 @@
             {
               "@type": "Question",
               "name": "Da li loš Core Web Vitals rezultat automatski znači lošu poziciju na Googleu?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Ne direktno i drastično, ali je jedan od faktora rangiranja. Veći efekat ima na korisničko iskustvo — spor sajt gubi posjetioce prije nego što uopšte vide sadržaj, što dodatno šteti pozicijama kroz ponašanje korisnika." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Ne direktno i drastično, ali je jedan od faktora rangiranja. Veći efekat ima na korisničko iskustvo - spor sajt gubi posjetioce prije nego što uopšte vide sadržaj, što dodatno šteti pozicijama kroz ponašanje korisnika." }
             },
             {
               "@type": "Question",
@@ -65,7 +65,7 @@
             {
               "@type": "Question",
               "name": "Da li teške slike najviše utiču na Core Web Vitals?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Kod većine sajtova, da — velike neoptimizovane slike su najčešći uzrok lošeg LCP rezultata jer sadržaj koji korisnik prvo vidi (obično hero slika) najduže čeka na učitavanje." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Kod većine sajtova, da - velike neoptimizovane slike su najčešći uzrok lošeg LCP rezultata jer sadržaj koji korisnik prvo vidi (obično hero slika) najduže čeka na učitavanje." }
             }
           ]
         }
@@ -270,7 +270,7 @@
     <section class="section-padding transparent-section" style="padding-top: 1rem;">
         <div class="container article-prose">
 
-            <p>Core Web Vitals je skup od tri metrike koje Google koristi da izmjeri stvarno korisničko iskustvo na sajtu — ne teoretsku brzinu servera, nego ono što posjetilac zaista osjeti dok čeka da se stranica učita i postane upotrebljiva. Od 2021. godine, ovo je zvanično jedan od faktora Google rangiranja, što znači da spor sajt ne gubi samo posjetioce nego i poziciju u pretrazi.</p>
+            <p>Core Web Vitals je skup od tri metrike koje Google koristi da izmjeri stvarno korisničko iskustvo na sajtu - ne teoretsku brzinu servera, nego ono što posjetilac zaista osjeti dok čeka da se stranica učita i postane upotrebljiva. Od 2021. godine, ovo je zvanično jedan od faktora Google rangiranja, što znači da spor sajt ne gubi samo posjetioce nego i poziciju u pretrazi.</p>
 
             <div class="metric-grid">
                 <div class="metric-card">
@@ -294,25 +294,25 @@
             </div>
 
             <h2>Zašto se LCP najčešće kvari</h2>
-            <p>Kod velike većine sajtova koje pregledamo, najveći uzrok lošeg LCP rezultata su neoptimizovane slike — velike fotografije u punoj rezoluciji učitane bez kompresije, bez modernih formata poput WebP i bez <code>width</code>/<code>height</code> atributa koji browseru unaprijed kažu koliko prostora da rezerviše. Rješenje nije skupo: kompresija slika i lijeno učitavanje (lazy loading) za sve osim prve vidljive slike obično donese vidljivo poboljšanje.</p>
+            <p>Kod velike većine sajtova koje pregledamo, najveći uzrok lošeg LCP rezultata su neoptimizovane slike - velike fotografije u punoj rezoluciji učitane bez kompresije, bez modernih formata poput WebP i bez <code>width</code>/<code>height</code> atributa koji browseru unaprijed kažu koliko prostora da rezerviše. Rješenje nije skupo: kompresija slika i lijeno učitavanje (lazy loading) za sve osim prve vidljive slike obično donese vidljivo poboljšanje.</p>
 
             <h2>Šta uzrokuje loš CLS</h2>
             <p>Layout shift se najčešće dešava kada se slike ili reklame učitaju nakon što je tekst već prikazan, pa gurnu sadržaj naniže baš dok korisnik pokušava kliknuti nešto. Rješava se rezervisanjem prostora za sliku prije nego što se učita, i izbjegavanjem umetanja dinamičkog sadržaja iznad postojećeg teksta.</p>
 
             <h2>Kako popraviti INP</h2>
-            <p>Ovo obično nije problem dizajna nego koda — prevelik JavaScript koji blokira glavnu nit browsera dok se izvršava. Učitavanje nepotrebnih biblioteka (analitika, chat widgeti, animacije) koje sajt zapravo ne treba za osnovnu funkciju je čest krivac. Svaki dodatni skript koji se učitava "sinhrono" u <code>&lt;head&gt;</code> odgađa trenutak kada stranica postane zaista interaktivna.</p>
+            <p>Ovo obično nije problem dizajna nego koda - prevelik JavaScript koji blokira glavnu nit browsera dok se izvršava. Učitavanje nepotrebnih biblioteka (analitika, chat widgeti, animacije) koje sajt zapravo ne treba za osnovnu funkciju je čest krivac. Svaki dodatni skript koji se učitava "sinhrono" u <code>&lt;head&gt;</code> odgađa trenutak kada stranica postane zaista interaktivna.</p>
 
             <div class="callout">
                 <h4>Brza provjera prije nego pozovete developera</h4>
                 <ul>
                     <li>Otvorite <strong>PageSpeed Insights</strong> (pagespeed.web.dev) i unesite URL sajta</li>
-                    <li>Pogledajte "Mobile" rezultat prvo — Google prvenstveno indeksira mobilnu verziju</li>
+                    <li>Pogledajte "Mobile" rezultat prvo - Google prvenstveno indeksira mobilnu verziju</li>
                     <li>Fokusirajte se na prvih 2-3 predložena poboljšanja, ne na sve odjednom</li>
                     <li>Ponovite mjerenje nakon svake promjene da vidite stvaran efekat</li>
                 </ul>
             </div>
 
-            <p>Core Web Vitals nije nešto što se popravlja jednom i zaboravi — svaka nova slika ili plugin dodan na sajt može ga ponovo pogoršati. Zato je <a href="/odrzavanje/" class="inline-link">redovno održavanje</a> sajta jednako bitno kao i početna izrada, a temeljna <a href="/seo-optimizacija/" class="inline-link">SEO optimizacija</a> uvijek uključuje ove metrike kao polaznu tačku, ne naknadnu ideju.</p>
+            <p>Core Web Vitals nije nešto što se popravlja jednom i zaboravi - svaka nova slika ili plugin dodan na sajt može ga ponovo pogoršati. Zato je <a href="/odrzavanje/" class="inline-link">redovno održavanje</a> sajta jednako bitno kao i početna izrada, a temeljna <a href="/seo-optimizacija/" class="inline-link">SEO optimizacija</a> uvijek uključuje ove metrike kao polaznu tačku, ne naknadnu ideju.</p>
 
             <h2>Česta pitanja</h2>
             <div class="faq-item">
@@ -321,7 +321,7 @@
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    <p style="padding-bottom:1.5rem;">Ne direktno i drastično, ali je jedan od faktora rangiranja. Veći efekat ima na korisničko iskustvo — spor sajt gubi posjetioce prije nego što uopšte vide sadržaj, što dodatno šteti pozicijama kroz ponašanje korisnika.</p>
+                    <p style="padding-bottom:1.5rem;">Ne direktno i drastično, ali je jedan od faktora rangiranja. Veći efekat ima na korisničko iskustvo - spor sajt gubi posjetioce prije nego što uopšte vide sadržaj, što dodatno šteti pozicijama kroz ponašanje korisnika.</p>
                 </div>
             </div>
             <div class="faq-item">
@@ -339,7 +339,7 @@
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    <p style="padding-bottom:1.5rem;">Kod većine sajtova, da — velike neoptimizovane slike su najčešći uzrok lošeg LCP rezultata jer sadržaj koji korisnik prvo vidi (obično hero slika) najduže čeka na učitavanje.</p>
+                    <p style="padding-bottom:1.5rem;">Kod većine sajtova, da - velike neoptimizovane slike su najčešći uzrok lošeg LCP rezultata jer sadržaj koji korisnik prvo vidi (obično hero slika) najduže čeka na učitavanje.</p>
                 </div>
             </div>
 
