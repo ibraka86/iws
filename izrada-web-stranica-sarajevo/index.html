@@ -3,20 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Izrada Web Stranica Sarajevo | Cijena i Rok</title>
-    <meta name="description" content="Izrada web stranica za firme iz Sarajeva i Kantona. Prezentacijski sajt od 1.000 KM, web shop od 1.500 KM, rok 3 do 5 sedmica. Sastanak uživo ili online." />
+    <title>Izrada Web Stranica Sarajevo | Profesionalno & Povoljno</title>
+    <meta name="description" content="Profesionalna izrada web stranica u Sarajevu i Kantonu. Prezentacijski sajt od 1.000 KM, web shop od 1.500 KM. Sastanak uživo u Sarajevu ili online." />
     <link rel="canonical" href="https://izradawebstranice.ba/izrada-web-stranica-sarajevo/" />
-    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://izradawebstranice.ba/izrada-web-stranica-sarajevo/" />
     <meta property="og:title" content="Izrada Web Stranica Sarajevo | Cijena i Rok" />
-    <meta property="og:description" content="Izrada web stranica za firme iz Sarajeva i Kantona. Prezentacijski sajt od 1.000 KM, web shop od 1.500 KM, rok 3 do 5 sedmica. Sastanak uživo ili online." />
+    <meta property="og:description" content="Izrada web stranica za firme iz Sarajeva i Kantona. Prezentacijski sajt od 1.000 KM, web shop od 1.500 KM, rok 3 do 5 sedmica." />
     <meta property="og:image" content="https://izradawebstranice.ba/social-share.jpg" />
     <meta property="og:locale" content="bs_BA" />
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Izrada Web Stranica Sarajevo | Cijena i Rok" />
-    <meta name="twitter:description" content="Izrada web stranica za firme iz Sarajeva i Kantona. Prezentacijski sajt od 1.000 KM, web shop od 1.500 KM, rok 3 do 5 sedmica. Sastanak uživo ili online." />
+    <meta name="twitter:description" content="Izrada web stranica za firme iz Sarajeva i Kantona. Prezentacijski sajt od 1.000 KM, web shop od 1.500 KM." />
     <meta name="twitter:image" content="https://izradawebstranice.ba/social-share.jpg" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B364LKSGSK"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -24,6 +31,7 @@
       gtag('js', new Date());
       gtag('config', 'G-B364LKSGSK');
     </script>
+
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -133,8 +141,8 @@
   ]
 }
     </script>
+
     <style>
-        /* --- KOPIRANI STILOVI SA HOME PAGE-A (IDENTIČAN DIZAJN) --- */
         :root {
             --bordo-main: #8B0A1A;        
             --bordo-dark: #6B0814;
@@ -241,7 +249,7 @@
         .box-row-cell:hover svg { opacity: 1; }
         .transparent-section { background-color: transparent; }
 
-        /* --- HERO SECTION (Left Text / Right Image) --- */
+        /* --- HERO SECTION --- */
         .service-hero-section {
             padding: 8rem 1rem 6rem; position: relative; overflow: hidden;
             background: radial-gradient(circle at 70% 50%, #fff0f5 0%, #ffffff 70%); 
@@ -249,13 +257,18 @@
         .service-hero-grid {
             display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 4rem;
         }
+        .floating-badge {
+            display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 50px;
+            background: #fff0f5; color: var(--bordo-main); font-weight: 700; font-size: 0.85rem;
+            margin-bottom: 1.5rem; border: 1px solid rgba(139, 10, 26, 0.15);
+        }
         .hero-img-container {
             position: relative; border-radius: 20px; overflow: hidden;
             box-shadow: 0 20px 50px rgba(139, 10, 26, 0.15); transform: perspective(1000px) rotateY(-5deg); transition: 0.5s;
         }
         .hero-img-container:hover { transform: perspective(1000px) rotateY(0deg); }
         .hero-img-container img { width: 100%; height: auto; display: block; }
-        
+
         /* --- CARDS & UI --- */
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; position: relative; z-index: 2; }
         .card {
@@ -270,23 +283,22 @@
             color: var(--bordo-main); margin-bottom: 1.5rem;
         }
 
-        /* --- PROBLEM/SOLUTION CARDS (New for Redesign) --- */
+        /* --- PROBLEM/SOLUTION CARDS --- */
         .problem-solution-wrapper {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;
         }
         .ps-card {
             padding: 2rem; border-radius: 16px; position: relative; overflow: hidden;
+            background: var(--glass-card); backdrop-filter: blur(8px); border: 1px solid #eee; transition: 0.3s;
         }
-        .ps-card.problem { background: #fff0f0; border: 1px solid #ffcccc; }
-        .ps-card.solution { background: #f0fff4; border: 1px solid #ccffda; }
+        .ps-card:hover { transform: translateY(-4px); border-color: var(--bordo-main); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+        .ps-card.problem { background: #fff8f8; border: 1px solid #ffcccc; }
+        .ps-card.solution { background: #f4fff7; border: 1px solid #ccffda; }
         .ps-label {
             font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;
         }
         .problem .ps-label { color: var(--bordo-main); }
         .solution .ps-label { color: #27ae60; }
-
-        /* --- GRID 2 COL (for SEO section) --- */
-        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; position: relative; z-index: 2; }
 
         /* --- PROCESS --- */
         .process-container { max-width: 900px; margin: 0 auto; position: relative; padding-left: 20px; }
@@ -311,7 +323,7 @@
         .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s; padding: 0 1.5rem; color: #666; }
         .faq-answer.active { padding: 1.5rem; border-top: 1px solid #f0f0f0; }
 
-        /* --- CTA --- */
+        /* --- CTA BANNER --- */
         .cta-section {
             margin-top: 6rem; background: linear-gradient(135deg, var(--bordo-main), #4a0e16);
             color: white; text-align: center; padding: 5rem 1rem; position: relative; z-index: 10;
@@ -323,193 +335,62 @@
         }
         .cta-button-white:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); color: var(--ljubicasta); }
 
-        /* --- FOOTER --- */
-        footer { background: #111; color: #888; padding: 5rem 1rem 2rem; }
-        .f-col h4 { color: white; margin-bottom: 1.5rem; }
-        .f-col a { color: #888; display: block; margin-bottom: 0.5rem; }
-        .f-col a:hover { color: var(--bordo-main); }
-        .mobile-menu-btn { display: none; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: var(--text-dark); }
-
-        /* --- PREFOOTER STYLES --- */
-        .prefooter-section {
-            background: #1a1a1a; /* Tamna podloga */
-            background-image: radial-gradient(circle at 100% 0%, #2c1e30 0%, #1a1a1a 50%);
-            padding: 5rem 1rem;
-            margin-top: 6rem;
-            position: relative;
-            border-bottom: 1px solid #333;
-        }
-        .prefooter-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-        }
-        .pf-text h2 {
-            color: white;
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        .gradient-text-light {
-            background: linear-gradient(90deg, #9B59B6, #D2B4DE); /* Ljubičasti gradient */
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .pf-text p {
-            color: #aaa;
-            font-size: 1.1rem;
-            max-width: 600px;
-        }
-        .pf-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, #8B0A1A, #9B59B6); /* Bordo-Ljubičasto */
-            color: white;
-            font-weight: 700;
-            border-radius: 50px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 10px 30px rgba(155, 89, 182, 0.3);
-            transition: 0.3s;
-        }
-        .pf-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(155, 89, 182, 0.5);
-        }
-
         /* --- FOOTER STYLES --- */
-        footer {
-            background: #111;
-            color: #bbb;
-            padding: 5rem 1rem 1rem;
-            font-size: 0.95rem;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-            gap: 3rem;
-            margin-bottom: 4rem;
-        }
-        
-        /* Brand Column */
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            margin-bottom: 1.5rem;
-        }
+        footer { background: #111; color: #888; padding: 5rem 1rem 2rem; position: relative; z-index: 2; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
+        .f-col-brand { display: flex; flex-direction: column; }
+        .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; text-decoration: none; }
         .f-logo-icon {
-            width: 40px; height: 40px;
-            background: linear-gradient(135deg, #8B0A1A, #9B59B6);
-            color: white;
-            border-radius: 10px;
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--bordo-main), #9B59B6);
+            color: white; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-size: 1.2rem;
         }
         .f-logo-text { display: flex; flex-direction: column; line-height: 1; }
         .f-main { font-size: 1.1rem; font-weight: 800; color: white; text-transform: uppercase; }
         .f-sub { font-family: 'Dancing Script', cursive; font-size: 1rem; color: #9B59B6; }
-        
         .footer-desc { margin-bottom: 1.5rem; line-height: 1.6; }
         
-        /* SOCIAL & CHAT ICONS */
         .social-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
         .social-links a {
-            width: 38px; height: 38px;
-            background: #222;
-            color: white;
+            width: 38px; height: 38px; background: #222; color: white;
             display: flex; align-items: center; justify-content: center;
-            border-radius: 50%;
-            transition: 0.3s;
-            font-size: 1.1rem;
-            text-decoration: none;
+            border-radius: 50%; transition: 0.3s; font-size: 1.1rem; text-decoration: none;
         }
-        /* Hover efekti za standardne social icons */
         .social-links a:not(.chat-icon):hover { background: #9B59B6; transform: translateY(-3px); }
-
-        /* Specifične boje za chat aplikacije na hover */
         .chat-icon.whatsapp:hover { background: #25D366; transform: translateY(-3px); }
         .chat-icon.viber:hover { background: #7360f2; transform: translateY(-3px); }
         .chat-icon.telegram:hover { background: #0088cc; transform: translateY(-3px); }
 
-        /* Links Columns */
-        footer h4 {
-            color: white;
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        footer h4::after {
-            content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 2px; background: #9B59B6;
-        }
-        
+        footer h4 { color: white; font-size: 1.1rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 10px; }
+        footer h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 2px; background: #9B59B6; }
         footer ul li { margin-bottom: 0.8rem; }
         footer ul a { color: #bbb; transition: 0.3s; text-decoration: none; }
         footer ul a:hover { color: #9B59B6; padding-left: 5px; }
 
-        /* Contact Column */
-        .contact-list li {
-            display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem;
-        }
+        .contact-list li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
         .contact-list i { color: #9B59B6; margin-top: 4px; }
         .contact-list a:hover { color: white; padding-left: 0; }
 
-        /* Footer Bottom */
-        .footer-bottom {
-            border-top: 1px solid #222;
-            padding-top: 2rem;
-            text-align: center;
-            opacity: 0.6;
-            font-size: 0.85rem;
-        }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 2rem; text-align: center; opacity: 0.6; font-size: 0.85rem; }
+        .mobile-menu-btn { display: none; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: var(--text-dark); }
 
-        /* --- MOBILE --- */
         @media (max-width: 991px) {
-            .service-hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
-            .hero-img-container { width: 100%; max-width: 500px; margin: 0 auto; transform: none; }
-            .hero-text { order: 1; }
-            .hero-img-container { order: 2; }
-            
+            .service-hero-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+            .hero-img-container { transform: none !important; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
             nav ul.desktop-menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 0 0 16px 16px; flex-direction: column; align-items: flex-start; z-index: 2000; }
             nav ul.desktop-menu.mobile-active { display: flex; }
             .mobile-menu-btn { display: block; }
-            
-            /* --- DROPDOWN FIX FOR MOBILE --- */
-            .mega-dropdown-parent:hover .dropdown-menu { display: none; } /* Disable hover on mobile */
-            .dropdown-menu {
-                position: static !important;
-                width: 100% !important;
-                display: none;
-                opacity: 1 !important;
-                visibility: visible !important;
-                transform: none !important;
-                box-shadow: none !important;
-                background: #f9f9f9 !important;
-                padding-left: 20px !important;
-            }
-            .dropdown-menu.active {
-                display: block !important;
-            }
-            .grid-cards { grid-template-columns: 1fr; }
-            .grid-2-col { grid-template-columns: 1fr; } 
-            .problem-solution-wrapper { grid-template-columns: 1fr; }
-
-            /* Prefooter Fix for Mobile */
-            .prefooter-content { flex-direction: column; text-align: center; }
-            .pf-text { margin-bottom: 1.5rem; }
-            .pf-text h2 { font-size: 2rem; }
-
-            /* Footer Fix for Mobile */
-            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .mega-dropdown-parent:hover .dropdown-menu { display: none; }
+            .dropdown-menu { position: static !important; width: 100% !important; display: none; opacity: 1 !important; visibility: visible !important; transform: none !important; box-shadow: none !important; background: #f9f9f9 !important; padding-left: 20px !important; }
+            .dropdown-menu.active { display: block !important; }
         }
     </style>
 </head>
 <body>
+
     <header>
         <div class="nav-container">
             <a href="/" class="logo">
@@ -534,7 +415,7 @@
                             <a href="/izrada-aplikacije/" class="dropdown-link">Mobilne aplikacije</a>
                         </div>
                     </li>
-                     <li><a href="/#portfolio" class="nav-link">Radovi</a></li>
+                    <li><a href="/#portfolio" class="nav-link">Radovi</a></li>
                     <li><a href="/o-nama/" class="nav-link">O nama</a></li>
                     <li><a href="/baza-znanja/" class="nav-link">Baza znanja</a></li>
                     <li><a href="/kontakt/" class="nav-link">Kontakt</a></li>
@@ -545,185 +426,233 @@
         </div>
     </header>
 
+    <div id="global-boxes-bg"><div class="boxes-core-wrapper" id="boxes-grid"></div></div>
+
     <section class="service-hero-section">
-        <div class="container">
-            <nav aria-label="Putanja" style="font-size:0.85rem;color:#6b7280;margin-bottom:1.25rem;">
-                <a href="/" style="color:#6b7280;text-decoration:none;">Početna</a>
-                <span style="margin:0 0.4rem;">/</span>
-                <span style="color:#1a1a1a;">Izrada web stranica Sarajevo</span>
-            </nav>
+        <div class="container service-hero-grid">
             <div class="hero-text">
-                <div class="floating-badge">Sarajevo i Kanton</div>
-                <h1 style="font-size: 3rem; margin-bottom: 1.5rem;">Izrada web stranica Sarajevo</h1>
-                <p style="font-size:1.2rem;color:#4b5563;max-width:44rem;">
-                    Pravimo web stranice za firme iz Sarajeva i cijelog Kantona. Prezentacijski sajt kreće
-                    <strong>od 1.000 KM</strong>, web shop <strong>od 1.500 KM</strong>, a rok je najčešće
-                    <strong>3 do 5 sedmica</strong>. Radimo uživo ili online, kako vam odgovara.
+                <nav aria-label="Putanja" style="font-size:0.85rem;color:#6b7280;margin-bottom:1.25rem;">
+                    <a href="/" style="color:#6b7280;text-decoration:none;">Početna</a>
+                    <span style="margin:0 0.4rem;">/</span>
+                    <span style="color:#1a1a1a;">Izrada web stranica Sarajevo</span>
+                </nav>
+                <div class="floating-badge"><i class="fas fa-map-marker-alt" style="color:var(--bordo-main); margin-right:6px;"></i> Sarajevo i Kanton</div>
+                <h1 style="font-size: 3rem; margin-bottom: 1.5rem;">Izrada web stranica <span class="gradient-text">Sarajevo</span></h1>
+                <p style="font-size:1.15rem;color:#555;margin-bottom:2.5rem;max-width:90%;">
+                    Pravimo moderne i brze web stranice za firme iz Sarajeva i cijelog Kantona. Prezentacijski sajt kreće <strong>od 1.000 KM</strong>, web shop <strong>od 1.500 KM</strong>, a rok izrade je najčešće <strong>3 do 5 sedmica</strong>. Mogućnost sastanka uživo u Sarajevu ili online.
                 </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="/kontakt/" class="cta-button">Zatražite Ponudu</a>
+                    <a href="#faq" class="cta-button" style="background: white; color: var(--text-dark); border: 2px solid var(--bordo-main); box-shadow: none;">Česta Pitanja</a>
+                </div>
+            </div>
+            <div class="hero-img-container">
+                <img src="/img/lokalni-seo-mape.webp" alt="Izrada Web Stranica Sarajevo - Lokalni SEO i Mape" width="600" height="400" loading="lazy">
             </div>
         </div>
     </section>
 
     <section class="section-padding transparent-section" id="zasto">
         <div class="container">
-            <h2>Šta Sarajevo mijenja</h2>
-            <p style="color:#4b5563;max-width:44rem;">
-                Sam sajt se ne pravi drugačije zbog grada. Ono što Sarajevo stvarno mijenja jeste
-                <strong>koliko firmi se bori za istu pretragu</strong>. U djelatnostima gdje u manjem
-                gradu radi troje, ovdje radi trideset.
-            </p>
-            <p style="color:#4b5563;max-width:44rem;">
-                Za vas to znači dvije stvari. Prvo, sajt mora biti brz i uredan, jer je razlika između vas
-                i konkurencije često samo to. Drugo, sajt sam nije dovoljan bez Google Business profila i
-                lokalnih signala, pa te osnove ugrađujemo odmah, a ne naknadno.
-            </p>
-
-            <div class="problem-solution-wrapper">
-                <div class="card">
-                    <h3>Sastanak uživo ako želite</h3>
-                    <p>Za sarajevske klijente prvi razgovor može biti kod vas. Nekad je pola sata uživo
-                    brže od tri dana dopisivanja, naročito kad treba vidjeti kako posao stvarno radi.</p>
-                </div>
-                <div class="card">
-                    <h3>Google Business profil odmah</h3>
-                    <p>Uz sajt postavimo i profil sa tačnim podacima, kategorijama i radnim vremenom.
-                    U lokalnim pretragama profil često donosi prve pozive prije nego sajt uopšte
-                    zauzme poziciju.</p>
-                </div>
-                <div class="card">
-                    <h3>Sadržaj vezan za grad</h3>
-                    <p>Ako radite samo u Sarajevu, sajt to treba i reći, konkretno. Naselja koja
-                    pokrivate, kako izlazite na teren, gdje ste. To su signali koje Google čita.</p>
-                </div>
-                <div class="card">
-                    <h3>Brzina prije svega ostalog</h3>
-                    <p>Sarajevski posjetilac dolazi sa mobitela i sa mobilnog interneta. Sajt koji se
-                    učitava pet sekundi gubi ga prije nego vidi šta nudite.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding transparent-section">
-        <div class="container">
-            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Šta pravimo</h2>
-            <div class="problem-solution-wrapper">
-                <div class="card">
-                    <h3>Prezentacijski sajt</h3>
-                    <p>Za firme koje trebaju da ih neko nađe, provjeri i pozove. Usluge, reference,
-                    kontakt, mapa. Kreće od 1.000 KM.</p>
-                </div>
-                <div class="card">
-                    <h3>WordPress sajt</h3>
-                    <p>Kad želite sami mijenjati sadržaj bez zvanja programera.
-                    Detaljno na stranici <a href="/izrada-wordpress-stranice/">izrada WordPress stranice</a>.</p>
-                </div>
-                <div class="card">
-                    <h3>Web shop</h3>
-                    <p>Online prodaja sa kategorijama, korpom i naplatom.
-                    Vidi <a href="/izrada-web-shopa/">izrada web shopa</a>, od 1.500 KM.</p>
-                </div>
-                <div class="card">
-                    <h3>Mobilna aplikacija</h3>
-                    <p>Kad posao traži više od sajta.
-                    Vidi <a href="/izrada-aplikacije/">izrada aplikacije</a>.</p>
-                </div>
-                <div class="card">
-                    <h3>Redizajn postojećeg</h3>
-                    <p>Ako sajt već imate, a izgleda staro ili je spor. Zadržavamo adrese koje već
-                    rangiraju. Vidi <a href="/redizajn/">redizajn</a>.</p>
-                </div>
-                <div class="card">
-                    <h3>Održavanje</h3>
-                    <p>Ažuriranja, backup i sigurnost, da sajt ne stane šest mjeseci nakon predaje.
-                    Vidi <a href="/odrzavanje/">održavanje</a>.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding transparent-section">
-        <div class="container">
-            <h2>Kako ide posao</h2>
-            <div style="max-width:44rem;">
-                <div style="display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid #f0d5da;">
-                    <div style="flex:0 0 2.5rem;height:2.5rem;border-radius:50%;background:#8B0A1A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">1</div>
-                    <div><strong style="display:block;margin-bottom:.2rem;">Razgovor</strong>
-                    <span style="color:#4b5563;">Šta radite, ko su vam kupci i šta sajt treba da postigne.
-                    Uživo u Sarajevu ili online.</span></div>
-                </div>
-                <div style="display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid #f0d5da;">
-                    <div style="flex:0 0 2.5rem;height:2.5rem;border-radius:50%;background:#8B0A1A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">2</div>
-                    <div><strong style="display:block;margin-bottom:.2rem;">Ponuda sa tačnim iznosom</strong>
-                    <span style="color:#4b5563;">Šta ulazi, šta ne, koliko traje i koliko košta.
-                    Bez naknadnih stavki.</span></div>
-                </div>
-                <div style="display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid #f0d5da;">
-                    <div style="flex:0 0 2.5rem;height:2.5rem;border-radius:50%;background:#8B0A1A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">3</div>
-                    <div><strong style="display:block;margin-bottom:.2rem;">Izrada i pregled</strong>
-                    <span style="color:#4b5563;">Vidite sajt prije nego ide uživo i tražite izmjene dok
-                    nije kako treba.</span></div>
-                </div>
-                <div style="display:flex;gap:1.25rem;padding:1.25rem 0;">
-                    <div style="flex:0 0 2.5rem;height:2.5rem;border-radius:50%;background:#8B0A1A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">4</div>
-                    <div><strong style="display:block;margin-bottom:.2rem;">Predaja i obuka</strong>
-                    <span style="color:#4b5563;">Svi pristupi su vaši, domena i hosting na vaše ime.
-                    Pokažemo kako da sami mijenjate sadržaj.</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding transparent-section">
-        <div class="container">
-            <h2>Česta pitanja</h2>
-            <div style="max-width:44rem;">
-                <div style="border-bottom:1px solid #f0d5da;padding:1.25rem 0;">
-                    <h3 style="font-size:1.15rem;">Radite li samo u Sarajevu?</h3>
-                    <p style="color:#4b5563;margin:0;">Ne, radimo sa firmama iz cijele BiH i regije.
-                    Sarajevo je tu izdvojeno jer je najveći dio naših klijenata odavde i jer se u
-                    Sarajevu možemo naći uživo.</p>
-                </div>
-                <div style="border-bottom:1px solid #f0d5da;padding:1.25rem 0;">
-                    <h3 style="font-size:1.15rem;">Pokrivate li Ilidžu, Vogošću, Hadžiće?</h3>
-                    <p style="color:#4b5563;margin:0;">Da, cijeli Kanton Sarajevo. Za lokalnu pretragu je
-                    bitno gdje je vaša firma i gdje su vaši kupci, ne gdje smo mi.</p>
-                </div>
-                <div style="border-bottom:1px solid #f0d5da;padding:1.25rem 0;">
-                    <h3 style="font-size:1.15rem;">Koliko traje izrada?</h3>
-                    <p style="color:#4b5563;margin:0;">Prezentacijski sajt 3 do 5 sedmica, web shop duže,
-                    zavisno od broja proizvoda. Najčešći razlog kašnjenja nije izrada nego čekanje na
-                    tekstove i fotografije, pa je dobro to pripremiti unaprijed.</p>
-                </div>
-                <div style="border-bottom:1px solid #f0d5da;padding:1.25rem 0;">
-                    <h3 style="font-size:1.15rem;">Čija je domena i hosting?</h3>
-                    <p style="color:#4b5563;margin:0;">Vaši, na vaše ime i vaš nalog. Ako jednog dana
-                    pređete kod nekog drugog, ništa ne ostaje kod nas. To pitajte svakoga ko vam pravi
-                    sajt, prije potpisa.</p>
-                </div>
-                <div style="padding:1.25rem 0;">
-                    <h3 style="font-size:1.15rem;">Radite li i SEO nakon izrade?</h3>
-                    <p style="color:#4b5563;margin:0;">Tehničke osnove za Google ugrađujemo u svaki sajt.
-                    Kontinuirani SEO je zaseban posao i njime se bavi naša
-                    <a href="https://seoagencija.ba/" rel="noopener">SEO agencija</a>.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding transparent-section">
-        <div class="container" style="text-align:center;">
-            <div style="background:#fff5f7;border:2px solid #8B0A1A;border-radius:1rem;padding:2.5rem;">
-                <h2 style="margin-bottom:0.75rem;">Recite šta trebate, javimo se sa cijenom</h2>
-                <p style="color:#4b5563;max-width:36rem;margin:0 auto 1.75rem;">
-                    Pošaljite djelatnost i šta sajt treba da radi. Vraćamo se sa procjenom obima,
-                    rokom i tačnim iznosom, bez obaveze.
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 3.5rem;">
+                <div class="floating-badge"><i class="fas fa-city" style="color:var(--bordo-main); margin-right:6px;"></i> Lokalno Tržište</div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Šta Sarajevo mijenja u izradi sajta</h2>
+                <p style="color: #666; font-size: 1.1rem;">
+                    Sam sajt se tehnički ne pravi drugačije zbog grada, ali u Sarajevu se desetine firmi bore za iste Google pretrage. Zato vaš sajt mora biti brži, pregledniji i povezan sa lokalnim signalima.
                 </p>
-                <a href="/kontakt/" class="cta-button">Zatražite ponudu</a>
+            </div>
+
+            <div class="problem-solution-wrapper">
+                <div class="ps-card solution">
+                    <span class="ps-label">Prednost #1</span>
+                    <h3 style="margin-bottom:0.75rem;">Sastanak uživo po želji</h3>
+                    <p style="color:#555;">Za sarajevske klijente prvi razgovor možemo održati uživo. Nekad je pola sata razgovora brže od trodnevnog dopisivanja mailovima.</p>
+                </div>
+                <div class="ps-card solution">
+                    <span class="ps-label">Prednost #2</span>
+                    <h3 style="margin-bottom:0.75rem;">Google Business Profil</h3>
+                    <p style="color:#555;">Uz web stranicu odmah podešavamo vaš profil sa tačnim podacima i lokacijom na Google Mapama za direktne pozive klijenata.</p>
+                </div>
+                <div class="ps-card solution">
+                    <span class="ps-label">Prednost #3</span>
+                    <h3 style="margin-bottom:0.75rem;">Lokalni SEO sadržaj</h3>
+                    <p style="color:#555;">Jasno ističemo naselja i općine koje pokrivate te specifičnosti vašeg poslovanja u Sarajevu, što Google izuzetno cijeni.</p>
+                </div>
+                <div class="ps-card solution">
+                    <span class="ps-label">Prednost #4</span>
+                    <h3 style="margin-bottom:0.75rem;">Brzina za mobilne mreže</h3>
+                    <p style="color:#555;">Većina posjetilaca dolazi sa mobitela. Optimizujemo kod i slike tako da se sajt učitava za manje od dvije sekunde.</p>
+                </div>
             </div>
         </div>
     </section>
 
+    <section class="section-padding transparent-section">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 3.5rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Šta sve pravimo za vas</h2>
+                <p style="color: #666; font-size: 1.1rem;">Prilagođena web rješenja zavisno od potreba i ciljeva vaše firme.</p>
+            </div>
+
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                    <h3 style="margin-bottom: 0.75rem;">Prezentacijski Sajt</h3>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Idealan za firme koje žele profesionalnu online prezentaciju usluga, referenci i kontakt podataka. Cijena kreće od 1.000 KM.</p>
+                    <a href="/kontakt/" class="cta-button" style="margin-top:auto; align-self: flex-start;">Zatraži Ponudu</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fab fa-wordpress"></i></div>
+                    <h3 style="margin-bottom: 0.75rem;">WordPress Stranica</h3>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Kada želite samostalno uređivati tekstove i dodavati novosti bez potrebe za programerom. Saznajte više o <a href="/izrada-wordpress-stranice/" class="red-text">WordPress izradi</a>.</p>
+                    <a href="/izrada-wordpress-stranice/" class="cta-button" style="margin-top:auto; align-self: flex-start; background: white; color: var(--text-dark); border: 2px solid var(--bordo-main); box-shadow: none;">Saznaj više</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3 style="margin-bottom: 0.75rem;">Web Shop Prodavnica</h3>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Online prodaja sa katalogom proizvoda, korpom i integracijom naplate. Od 1.500 KM. Pogledajte detalje za <a href="/izrada-web-shopa/" class="red-text">izradu web shopa</a>.</p>
+                    <a href="/izrada-web-shopa/" class="cta-button" style="margin-top:auto; align-self: flex-start;">Detalji Shopa</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 style="margin-bottom: 0.75rem;">Mobilne Aplikacije</h3>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Kada vaše poslovanje zahtijeva napredne funkcije i direktnu interakciju sa korisnicima. Pogledajte <a href="/izrada-aplikacije/" class="red-text">izradu aplikacija</a>.</p>
+                    <a href="/izrada-aplikacije/" class="cta-button" style="margin-top:auto; align-self: flex-start; background: white; color: var(--text-dark); border: 2px solid var(--bordo-main); box-shadow: none;">Aplikacije</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3 style="margin-bottom: 0.75rem;">Redizajn Postojećeg Sajta</h3>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Zadržavamo postojeće Google pozicije i linkove uz moderan vizuelni izgled i ubrzanje. Više na stranici <a href="/redizajn/" class="red-text">redizajn web stranice</a>.</p>
+                    <a href="/redizajn/" class="cta-button" style="margin-top:auto; align-self: flex-start;">Redizajn</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 style="margin-bottom: 0.75rem;">Održavanje & Sigurnost</h3>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Redovna ažuriranja, sigurnosni backup i tehnička podrška 24/7. Pogledajte usluge <a href="/odrzavanje/" class="red-text">održavanja sajtova</a>.</p>
+                    <a href="/odrzavanje/" class="cta-button" style="margin-top:auto; align-self: flex-start; background: white; color: var(--text-dark); border: 2px solid var(--bordo-main); box-shadow: none;">Održavanje</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding transparent-section">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 3.5rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Kako izgleda proces izrade</h2>
+                <p style="color: #666; font-size: 1.1rem;">Jasni koraci od prvog kontakta do puštanja web stranice uživo.</p>
+            </div>
+
+            <div class="process-container">
+                <div class="process-line"></div>
+                
+                <div class="process-step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h3>Razgovor i Analiza Potreba</h3>
+                        <p style="color:#555; margin-top:0.5rem;">Definišemo vaše ciljeve, ciljnu publiku i funkcionalnosti koje sajt mora imati. Sastanak uživo u Sarajevu ili putem video poziva.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h3>Transparentna Ponuda i Dizajn</h3>
+                        <p style="color:#555; margin-top:0.5rem;">Dobijate fiksnu cijenu i precizan rok izrade. Izrađujemo moderan unikatni dizajn prilagođen vašem brendu.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h3>Programiranje i SEO Optimizacija</h3>
+                        <p style="color:#555; margin-top:0.5rem;">Razvijamo web stranicu, prilagođavamo je svim mobilnim uređajima i ugrađujemo osnovne SEO postavke za Google.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h3>Testiranje, Obuka i Puštanje uživo</h3>
+                        <p style="color:#555; margin-top:0.5rem;">Testiramo sve funkcije, obučavamo vas za samostalno vođenje sajta i prenosimo sve pristupe na vaše ime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding transparent-section" id="faq">
+        <div class="container" style="max-width: 900px;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Česta Pitanja</h2>
+                <p style="color: #666; font-size: 1.1rem;">Odgovori na najčešća pitanja klijenata iz Sarajeva.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Radite li samo u Sarajevu?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Ne, radimo sa firmama iz cijele BiH i inostranstva. Sarajevo je posebno izdvojeno jer je najveći dio naših klijenata odavde i jer se u Sarajevu možemo naći uživo.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Pokrivate li Ilidžu, Vogošću i Hadžiće?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Da, cijeli Kanton Sarajevo. Za lokalnu pretragu je bitno gdje je vaša firma i gdje su vaši kupci, a ne geografska lokacija naše kancelarije.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Koliko traje izrada web stranice?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Prezentacijski sajt traje 3 do 5 sedmica, a web shop duže zavisno od broja proizvoda. Najčešći razlog kašnjenja je priprema tekstova i fotografija sa strane klijenta.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Čija je domena i hosting?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Vaši, 100% na vaše ime i vaš nalog. Ako nekada odlučite promijeniti izvođača, sva prava i svi fajlovi ostaju u vašem vlasništvu.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>Radite li i SEO nakon izrade?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Tehničke osnove za Google ugrađujemo u svaki sajt. Kontinuirani SEO i rangiranje za najteže ključne riječi vodi naša specijalizovana <a href="https://seoagencija.ba/" class="red-text" rel="noopener">SEO agencija</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Trebate web stranicu u Sarajevu?</h2>
+            <p style="font-size: 1.15rem; max-width: 600px; margin: 0 auto 2rem; opacity: 0.9;">
+                Javite nam se sa detaljima vašeg projekta. Vraćamo se sa procjenom obima posla, rokom i tačnim iznosom bez ikakvih obaveza.
+            </p>
+            <a href="/kontakt/" class="cta-button-white">Zatražite Besplatnu Ponudu</a>
+        </div>
+    </section>
 
     <footer>
         <div class="container">
@@ -737,18 +666,15 @@
                         </div>
                     </a>
                     <p class="footer-desc">Profesionalna agencija za web dizajn i digitalni marketing. Vaš partner za online uspjeh u BiH.</p>
-                <p style="margin-top:1.25rem;font-size:.875rem;opacity:.8;">Iz naše mreže: <a href="https://seoagencija.ba/" rel="noopener">SEO agencija</a> &middot; <a href="https://kliktura.ba/" rel="noopener">AI automatizacija i softver</a></p>
+                    <p style="margin-top:1.25rem;font-size:.875rem;opacity:.8;">Iz naše mreže: <a href="https://seoagencija.ba/" rel="noopener">SEO agencija</a> &middot; <a href="https://kliktura.ba/" rel="noopener">AI automatizacija i softver</a></p>
                     
                     <div class="social-links">
-                        
                         <a href="https://wa.me/38762514296" target="_blank" class="chat-icon whatsapp" title="Pišite na WhatsApp">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        
                         <a href="viber://chat?number=%2B38762514296" target="_blank" class="chat-icon viber" title="Pišite na Viber">
                             <i class="fab fa-viber"></i>
                         </a>
-                        
                         <a href="https://t.me/ibrakaa" target="_blank" class="chat-icon telegram" title="Pišite na Telegram">
                             <i class="fab fa-telegram-plane"></i>
                         </a>
@@ -811,11 +737,15 @@
         </div>
     </footer>
 
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img src="" id="lightbox-img" alt="Full screen" loading="lazy" decoding="async">
+    </div>
 
     <script>
-        function toggleMobileMenu() { document.getElementById('mainNav').classList.toggle('mobile-active'); }
+        function toggleMobileMenu() { 
+            document.getElementById('mainNav').classList.toggle('mobile-active'); 
+        }
 
-        // DROPDOWN NA MOBILNOM
         document.addEventListener('DOMContentLoaded', function() {
             const dropdownToggle = document.querySelector('.mega-dropdown-parent > a');
             const dropdownMenu = document.querySelector('.dropdown-menu');
@@ -823,7 +753,7 @@
             if (dropdownToggle && dropdownMenu) {
                 dropdownToggle.addEventListener('click', function(e) {
                     if (window.innerWidth <= 991) {
-                        e.preventDefault(); 
+                        e.preventDefault();
                         dropdownMenu.classList.toggle('active');
                         this.classList.toggle('active-arrow');
                     }
@@ -846,7 +776,6 @@
             }
         }
 
-        // BACKGROUND BOXES (ISTO KAO NA HOME PAGE)
         function initBoxes(containerId) {
             const container = document.getElementById(containerId);
             if (!container) return;
@@ -867,8 +796,13 @@
                 container.appendChild(cell);
             }
         }
+
         window.addEventListener('load', () => { initBoxes('boxes-grid'); });
-        window.addEventListener('resize', () => { setTimeout(() => { initBoxes('boxes-grid'); }, 250); });
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => { initBoxes('boxes-grid'); }, 250);
+        });
     </script>
 </body>
 </html>
