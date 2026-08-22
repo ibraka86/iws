@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranica nije pronađena | Izrada web stranica</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { color-scheme: light; --bordo: #8B0A1A; --ljubicasta: #9B59B6; --tamna: #1a1a1a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+            background: #fff5f7; color: var(--tamna); line-height: 1.6;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .wrap { max-width: 660px; width: 100%; }
+        .code {
+            font-size: 5rem; font-weight: 800; line-height: 1;
+            background: linear-gradient(90deg, var(--bordo), var(--ljubicasta));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        h1 { font-size: 1.75rem; font-weight: 800; margin: .75rem 0 .5rem; }
+        p.lead { color: #4b5563; margin-bottom: 2rem; }
+        .btn {
+            display: inline-block; background: var(--bordo); color: #fff; text-decoration: none;
+            padding: .875rem 2rem; border-radius: .5rem; font-weight: 700;
+        }
+        .btn:hover { background: #6d0714; }
+        .links { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #f0d5da; }
+        .links h2 { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; margin-bottom: 1rem; }
+        .links ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem 1.5rem; }
+        .links a { color: var(--bordo); text-decoration: none; font-weight: 600; font-size: .9375rem; }
+        .links a:hover { text-decoration: underline; }
+        a:focus-visible, .btn:focus-visible { outline: 2px solid var(--ljubicasta); outline-offset: 3px; }
+        @media (max-width: 520px) { .links ul { grid-template-columns: 1fr; } .code { font-size: 3.5rem; } }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <div class="code">404</div>
+        <h1>Ova stranica ne postoji</h1>
+        <p class="lead">Adresa je možda promijenjena ili je stranica uklonjena. Ispod su stranice koje vjerovatno tražite.</p>
+        <a class="btn" href="/">Nazad na početnu</a>
+
+        <div class="links">
+            <h2>Usluge</h2>
+            <ul>
+                <li><a href="/izrada-wordpress-stranice/">Izrada WordPress stranice</a></li>
+                <li><a href="/izrada-web-shopa/">Izrada web shopa</a></li>
+                <li><a href="/izrada-aplikacije/">Mobilne aplikacije</a></li>
+                <li><a href="/redizajn/">Redizajn web stranice</a></li>
+                <li><a href="/odrzavanje/">Održavanje</a></li>
+                <li><a href="/seo-optimizacija/">SEO optimizacija</a></li>
+            </ul>
+        </div>
+
+        <div class="links">
+            <h2>Baza znanja</h2>
+            <ul>
+                <li><a href="/baza-znanja/koliko-kosta-izrada-web-stranice-u-bih/">Koliko košta izrada web stranice</a></li>
+                <li><a href="/baza-znanja/wordpress-vs-wix-vs-shopify/">WordPress, Wix ili Shopify</a></li>
+                <li><a href="/baza-znanja/sta-je-core-web-vitals/">Šta je Core Web Vitals</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>
