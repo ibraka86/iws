@@ -105,6 +105,26 @@
         .blog-hero h1 { font-size: 3rem; margin-bottom: 1rem; }
         .blog-hero p { font-size: 1.15rem; color: #666; max-width: 620px; margin: 0 auto; }
 
+        /* --- paginacija baze znanja --- */
+        .bz-paginacija { display: flex; justify-content: center; align-items: center;
+                         flex-wrap: wrap; gap: .5rem; margin-top: 3.5rem; }
+        .bz-paginacija button { min-width: 44px; height: 44px; padding: 0 .85rem;
+                         border: 1px solid #e5e5e5; background: #fff; color: var(--text-dark);
+                         border-radius: 10px; font-family: inherit; font-size: .95rem;
+                         font-weight: 600; cursor: pointer; transition: .25s; line-height: 1; }
+        .bz-paginacija button:hover:not(:disabled):not(.aktivna) {
+                         border-color: var(--bordo-main); color: var(--bordo-main); }
+        .bz-paginacija button.aktivna { background: linear-gradient(135deg, var(--bordo-main), var(--ljubicasta));
+                         border-color: transparent; color: #fff; cursor: default;
+                         box-shadow: 0 6px 18px rgba(139, 10, 26, .25); }
+        .bz-paginacija button:disabled { opacity: .35; cursor: not-allowed; }
+        .bz-paginacija .bz-strelica { font-size: .8rem; }
+        .bz-brojac { text-align: center; margin-top: 1.1rem; font-size: .875rem; color: #888; }
+        @media (max-width: 520px) {
+          .bz-paginacija button { min-width: 38px; height: 38px; padding: 0 .6rem; font-size: .875rem; }
+        }
+
+
         .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .blog-card { background: var(--glass-card); backdrop-filter: blur(8px); border-radius: 16px; border: 1px solid #eee; transition: 0.3s; display: flex; flex-direction: column; overflow: hidden; }
         .blog-card:hover { transform: translateY(-8px); border-color: var(--bordo-main); box-shadow: 0 15px 40px rgba(139, 10, 26, 0.1); }
@@ -361,73 +381,6 @@
                     </div>
                 </a>
 
-            </div>
-        </div>
-    </section>
-
-    <section class="prefooter-section">
-        <div class="container prefooter-content">
-            <div class="pf-text">
-                <h2>Spremni za <span class="gradient-text-light">Digitalni Iskorak?</span></h2>
-                <p>Ne dozvolite da vas konkurencija prestigne. Zakažite besplatne konsultacije i saznajte kako možemo unaprijediti vaše poslovanje.</p>
-            </div>
-            <div class="pf-cta">
-                <a href="/kontakt/" class="pf-button">Zatražite Ponudu <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="f-col-brand">
-                    <a href="/" class="footer-logo">
-                        <div class="f-logo-icon"><i class="fas fa-laptop-code"></i></div>
-                        <div class="f-logo-text">
-                            <span class="f-main">Izrada <span style="color:#9B59B6;">Web</span></span>
-                            <span class="f-sub">stranice</span>
-                        </div>
-                    </a>
-                    <p class="footer-desc">Profesionalna agencija za web dizajn i digitalni marketing. Vaš partner za online uspjeh u BiH.</p>
-                <p style="margin-top:1.25rem;font-size:.875rem;opacity:.8;">Iz naše mreže: <a href="https://seoagencija.ba/" rel="noopener">SEO agencija</a> &middot; <a href="https://kliktura.ba/" rel="noopener">Kliktura</a></p>
-                    <div class="social-links">
-                        <a href="https://wa.me/38762514296" target="_blank" class="chat-icon whatsapp" title="Pišite na WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        <a href="viber://chat?number=%2B38762514296" target="_blank" class="chat-icon viber" title="Pišite na Viber"><i class="fab fa-viber"></i></a>
-                        <a href="https://t.me/ibrakaa" target="_blank" class="chat-icon telegram" title="Pišite na Telegram"><i class="fab fa-telegram-plane"></i></a>
-                    </div>
-                </div>
-                <div class="f-col-links">
-                    <h4>Naše Usluge</h4>
-                    <ul>
-                        <li><a href="/izrada-wordpress-stranice/">Izrada WordPress Stranica</a></li>
-                        <li><a href="/izrada-web-shopa/">Izrada Web Shopa</a></li>
-                        <li><a href="/izrada-web-stranica-sarajevo/">Izrada Web Stranica Sarajevo</a></li>
-                        <li><a href="/izrada-web-stranica-turisticke-agencije/">Web Stranice za Turističke Agencije</a></li>
-                        <li><a href="/redizajn/">Redizajn Web Stranica</a></li>
-                        <li><a href="/izrada-aplikacije/">Mobilne Aplikacije</a></li>
-                        <li><a href="/odrzavanje/">Održavanje Sajtova</a></li>
-                        <li><a href="/seo-optimizacija/">SEO osnove u izradi</a></li>
-                    </ul>
-                </div>
-                <div class="f-col-links">
-                    <h4>Kompanija</h4>
-                    <ul>
-                        <li><a href="/o-nama/">O nama</a></li>
-                        <li><a href="/#portfolio">Naši Radovi</a></li>
-                        <li><a href="/#proces">Proces Izrade</a></li>
-                        <li><a href="/#faq">Česta Pitanja</a></li>
-                        <li><a href="/baza-znanja/">Baza znanja</a></li>
-                        <li><a href="/kontakt/">Kontakt</a></li>
-                        <li><a href="/politika-privatnosti/">Politika privatnosti</a></li>
-                    </ul>
-                </div>
-                <div class="f-col-contact">
-                    <h4>Kontaktirajte Nas</h4>
-                    <ul class="contact-list">
-                        <li><i class="fas fa-map-marker-alt"></i><span>Terezija BB, Sarajevo 71000</span></li>
-                        <li><i class="fas fa-phone-alt"></i><a href="tel:+38762514296">+387 62 514 296</a></li>
-                        <li><i class="fas fa-envelope"></i><a href="mailto:info@izradawebstranice.ba">info@izradawebstranice.ba</a>
-
                 <a href="/baza-znanja/naplata-karticama-bih/" class="blog-card">
                     <div class="blog-card-body">
                         <span class="blog-tag">Web shop</span>
@@ -496,7 +449,77 @@
                         <span class="read-more">Čitaj vodič <i class="fas fa-arrow-right" style="font-size:0.8rem;"></i></span>
                         <div class="blog-card-meta">8 min čitanja</div>
                     </div>
-                </a></li>
+                </a>
+
+            </div>
+
+            <nav class="bz-paginacija" id="bzPaginacija" aria-label="Stranice baze znanja"></nav>
+            <p class="bz-brojac" id="bzBrojac"></p>
+        </div>
+    </section>
+
+    <section class="prefooter-section">
+        <div class="container prefooter-content">
+            <div class="pf-text">
+                <h2>Spremni za <span class="gradient-text-light">Digitalni Iskorak?</span></h2>
+                <p>Ne dozvolite da vas konkurencija prestigne. Zakažite besplatne konsultacije i saznajte kako možemo unaprijediti vaše poslovanje.</p>
+            </div>
+            <div class="pf-cta">
+                <a href="/kontakt/" class="pf-button">Zatražite Ponudu <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="f-col-brand">
+                    <a href="/" class="footer-logo">
+                        <div class="f-logo-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="f-logo-text">
+                            <span class="f-main">Izrada <span style="color:#9B59B6;">Web</span></span>
+                            <span class="f-sub">stranice</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">Profesionalna agencija za web dizajn i digitalni marketing. Vaš partner za online uspjeh u BiH.</p>
+                <p style="margin-top:1.25rem;font-size:.875rem;opacity:.8;">Iz naše mreže: <a href="https://seoagencija.ba/" rel="noopener">SEO agencija</a> &middot; <a href="https://kliktura.ba/" rel="noopener">Kliktura</a></p>
+                    <div class="social-links">
+                        <a href="https://wa.me/38762514296" target="_blank" class="chat-icon whatsapp" title="Pišite na WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="viber://chat?number=%2B38762514296" target="_blank" class="chat-icon viber" title="Pišite na Viber"><i class="fab fa-viber"></i></a>
+                        <a href="https://t.me/ibrakaa" target="_blank" class="chat-icon telegram" title="Pišite na Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+                <div class="f-col-links">
+                    <h4>Naše Usluge</h4>
+                    <ul>
+                        <li><a href="/izrada-wordpress-stranice/">Izrada WordPress Stranica</a></li>
+                        <li><a href="/izrada-web-shopa/">Izrada Web Shopa</a></li>
+                        <li><a href="/izrada-web-stranica-sarajevo/">Izrada Web Stranica Sarajevo</a></li>
+                        <li><a href="/izrada-web-stranica-turisticke-agencije/">Web Stranice za Turističke Agencije</a></li>
+                        <li><a href="/redizajn/">Redizajn Web Stranica</a></li>
+                        <li><a href="/izrada-aplikacije/">Mobilne Aplikacije</a></li>
+                        <li><a href="/odrzavanje/">Održavanje Sajtova</a></li>
+                        <li><a href="/seo-optimizacija/">SEO osnove u izradi</a></li>
+                    </ul>
+                </div>
+                <div class="f-col-links">
+                    <h4>Kompanija</h4>
+                    <ul>
+                        <li><a href="/o-nama/">O nama</a></li>
+                        <li><a href="/#portfolio">Naši Radovi</a></li>
+                        <li><a href="/#proces">Proces Izrade</a></li>
+                        <li><a href="/#faq">Česta Pitanja</a></li>
+                        <li><a href="/baza-znanja/">Baza znanja</a></li>
+                        <li><a href="/kontakt/">Kontakt</a></li>
+                        <li><a href="/politika-privatnosti/">Politika privatnosti</a></li>
+                    </ul>
+                </div>
+                <div class="f-col-contact">
+                    <h4>Kontaktirajte Nas</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Terezija BB, Sarajevo 71000</span></li>
+                        <li><i class="fas fa-phone-alt"></i><a href="tel:+38762514296">+387 62 514 296</a></li>
+                        <li><i class="fas fa-envelope"></i><a href="mailto:info@izradawebstranice.ba">info@izradawebstranice.ba</a></li>
                     </ul>
                 </div>
             </div>
@@ -544,5 +567,79 @@
         window.addEventListener('load', () => { initBoxes('boxes-grid'); });
         window.addEventListener('resize', () => { setTimeout(() => { initBoxes('boxes-grid'); }, 250); });
     </script>
+
+    <script>
+    (function () {
+      var PO_STRANICI = 6;
+      var grid = document.querySelector('.blog-grid');
+      var nav = document.getElementById('bzPaginacija');
+      var brojac = document.getElementById('bzBrojac');
+      if (!grid || !nav) return;
+      var kartice = Array.prototype.slice.call(grid.querySelectorAll('.blog-card'));
+      var ukupno = kartice.length;
+      var strana = Math.ceil(ukupno / PO_STRANICI);
+      if (strana < 2) { nav.style.display = 'none'; return; }
+
+      function izUrl() {
+        var n = parseInt(new URLSearchParams(location.search).get('str'), 10);
+        return (n >= 1 && n <= strana) ? n : 1;
+      }
+
+      function dugme(tekst, opis) {
+        var b = document.createElement('button');
+        b.innerHTML = tekst;
+        if (opis) b.setAttribute('aria-label', opis);
+        return b;
+      }
+
+      function prikazi(n, pomjeri) {
+        kartice.forEach(function (k, i) {
+          var vidljiva = i >= (n - 1) * PO_STRANICI && i < n * PO_STRANICI;
+          k.style.display = vidljiva ? '' : 'none';
+        });
+        nav.innerHTML = '';
+
+        var prethodna = dugme('<i class="fas fa-chevron-left bz-strelica"></i>', 'Prethodna stranica');
+        prethodna.disabled = n === 1;
+        prethodna.onclick = function () { idi(n - 1); };
+        nav.appendChild(prethodna);
+
+        for (var i = 1; i <= strana; i++) {
+          (function (i) {
+            var b = dugme(String(i), 'Stranica ' + i);
+            if (i === n) { b.className = 'aktivna'; b.setAttribute('aria-current', 'page'); }
+            else { b.onclick = function () { idi(i); }; }
+            nav.appendChild(b);
+          })(i);
+        }
+
+        var sljedeca = dugme('<i class="fas fa-chevron-right bz-strelica"></i>', 'Sljedeća stranica');
+        sljedeca.disabled = n === strana;
+        sljedeca.onclick = function () { idi(n + 1); };
+        nav.appendChild(sljedeca);
+
+        var od = (n - 1) * PO_STRANICI + 1;
+        var do_ = Math.min(n * PO_STRANICI, ukupno);
+        brojac.textContent = 'Prikazano ' + od + '\u2013' + do_ + ' od ' + ukupno + ' vodiča';
+
+        if (pomjeri) {
+          var y = grid.getBoundingClientRect().top + window.pageYOffset - 110;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+
+      function idi(n) {
+        if (n < 1 || n > strana) return;
+        var u = new URL(location.href);
+        if (n === 1) u.searchParams.delete('str'); else u.searchParams.set('str', n);
+        history.pushState({ str: n }, '', u);
+        prikazi(n, true);
+      }
+
+      window.addEventListener('popstate', function () { prikazi(izUrl(), false); });
+      prikazi(izUrl(), false);
+    })();
+    </script>
+
 </body>
 </html>
