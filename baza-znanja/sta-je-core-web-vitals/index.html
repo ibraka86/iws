@@ -126,6 +126,31 @@
         .article-hero .dek { font-size: 1.15rem; color: #666; max-width: 640px; margin: 0 auto 1.5rem; }
         .meta-line { font-size: 0.85rem; color: #999; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
 
+        
+        /* --- raspored clanka sa bocnom trakom --- */
+        .article-layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 3rem;
+                          max-width: 1120px; margin: 0 auto; align-items: start; }
+        .article-layout .article-prose { max-width: 720px; margin: 0; }
+        .article-aside { position: sticky; top: 100px; background: var(--glass-card);
+                         border: 1px solid #eee; border-radius: 16px; padding: 1.6rem; }
+        .article-aside h3 { font-size: 1rem; margin: 0 0 1rem; color: var(--text-dark);
+                            padding-bottom: .8rem; border-bottom: 2px solid var(--bordo-main); }
+        .article-aside ul { list-style: none; margin: 0; padding: 0; }
+        .article-aside li { padding: .55rem 0; border-bottom: 1px solid #f0f0f0; }
+        .article-aside li:last-child { border-bottom: none; }
+        .article-aside a { color: #444; text-decoration: none; font-size: .9rem; line-height: 1.45;
+                           display: block; transition: .2s; }
+        .article-aside a:hover { color: var(--bordo-main); }
+        .article-aside .aside-tag { display: block; font-size: .66rem; text-transform: uppercase;
+                                    letter-spacing: .06em; color: var(--ljubicasta); font-weight: 700;
+                                    margin-bottom: .15rem; }
+        .article-aside .aside-all { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid #f0f0f0; }
+        .article-aside .aside-all a { color: var(--bordo-main); font-weight: 700; font-size: .88rem; }
+        @media (max-width: 992px) {
+          .article-layout { grid-template-columns: 1fr; gap: 2rem; }
+          .article-layout .article-prose { max-width: 720px; margin: 0 auto; }
+          .article-aside { position: static; }
+        }
         .article-prose { max-width: 700px; margin: 0 auto; }
         .article-prose h2 { font-size: 1.6rem; margin: 3rem 0 1.2rem; }
         .article-prose h3 { font-size: 1.15rem; margin: 1.8rem 0 0.8rem; color: var(--bordo-main); }
@@ -268,7 +293,8 @@
     </section>
 
     <section class="section-padding transparent-section" style="padding-top: 1rem;">
-        <div class="container article-prose">
+        <div class="container article-layout">
+          <div class="article-prose">
 
             <p>Core Web Vitals je skup od tri metrike koje Google koristi da izmjeri stvarno korisničko iskustvo na sajtu - ne teoretsku brzinu servera, nego ono što posjetilac zaista osjeti dok čeka da se stranica učita i postane upotrebljiva. Od 2021. godine, ovo je zvanično jedan od faktora Google rangiranja, što znači da spor sajt ne gubi samo posjetioce nego i poziciju u pretrazi.</p>
 
@@ -355,6 +381,22 @@
                 </a>
             </div>
 
+        </div>
+
+          <aside class="article-aside">
+            <h3>Iz baze znanja</h3>
+            <ul>
+            <li><a href="/baza-znanja/priprema-za-izradu-sajta/"><span class="aside-tag">Prije izrade</span>Šta pripremiti prije nego naručite sajt</a></li>
+            <li><a href="/baza-znanja/koliko-traje-izrada/"><span class="aside-tag">Prije izrade</span>Koliko traje izrada web stranice</a></li>
+            <li><a href="/baza-znanja/prezentacijski-ili-landing/"><span class="aside-tag">Odluka</span>Prezentacijski sajt ili landing stranica</a></li>
+            <li><a href="/baza-znanja/sajt-ili-drustvene-mreze/"><span class="aside-tag">Odluka</span>Treba li mi sajt ako imam Instagram</a></li>
+            <li><a href="/baza-znanja/koliko-stranica-treba-sajt/"><span class="aside-tag">Struktura</span>Koliko stranica treba da ima sajt</a></li>
+            <li><a href="/baza-znanja/kako-izabrati-domenu/"><span class="aside-tag">Domena i hosting</span>Kako izabrati ime domene</a></li>
+            <li><a href="/baza-znanja/ba-ili-com-domena/"><span class="aside-tag">Domena i hosting</span>.ba ili .com domena</a></li>
+            <li><a href="/baza-znanja/izbor-hostinga/"><span class="aside-tag">Domena i hosting</span>Kakav hosting treba vašem sajtu</a></li>
+            </ul>
+            <div class="aside-all"><a href="/baza-znanja/">Svi vodiči &rarr;</a></div>
+          </aside>
         </div>
     </section>
 
