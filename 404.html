@@ -3,21 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stranica nije pronađena | Izrada web stranica</title>
+    <title>Stranica nije pronađena | Izrada web stranice</title>
+    <link rel="preload" href="/dizajn/fontovi/gabarito-a.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/dizajn/fontovi/gabarito-b.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/dizajn/fontovi/onest-a.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/dizajn/fontovi/onest-b.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
     <meta name="robots" content="noindex, follow">
     <link rel="icon" type="image/png" href="/icon.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { color-scheme: light; --bordo: #8B0A1A; --ljubicasta: #9B59B6; --tamna: #1a1a1a; }
+@font-face{font-family:'Gabarito';font-style:normal;font-weight:800;font-display:swap;src:url(/dizajn/fontovi/gabarito-b.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:'Gabarito';font-style:normal;font-weight:800;font-display:swap;src:url(/dizajn/fontovi/gabarito-a.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-22FF}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 800;font-display:swap;src:url(/dizajn/fontovi/onest-b.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 800;font-display:swap;src:url(/dizajn/fontovi/onest-a.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-22FF}
+
+        :root { color-scheme: light; --bordo: #0A6470; --ljubicasta: #0A6470; --tamna: #1a1a1a; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-            background: #fff5f7; color: var(--tamna); line-height: 1.6;
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            padding: 2rem 1rem;
+            font-family: 'Onest', ui-sans-serif, system-ui, -apple-system, sans-serif;
+            background: #EFF7F7; color: var(--tamna); line-height: 1.6;
+            min-height: 100vh; display: flex; flex-direction: column;
         }
-        .wrap { max-width: 660px; width: 100%; }
+        .wrap { max-width: 700px; width: 100%; margin: auto; padding: 4rem 1.25rem 5rem; }
         .code {
             font-size: 5rem; font-weight: 800; line-height: 1;
             background: linear-gradient(90deg, var(--bordo), var(--ljubicasta));
@@ -27,19 +36,55 @@
         p.lead { color: #4b5563; margin-bottom: 2rem; }
         .btn {
             display: inline-block; background: var(--bordo); color: #fff; text-decoration: none;
-            padding: .875rem 2rem; border-radius: .5rem; font-weight: 700;
+            padding: .875rem 2rem; font-weight: 700;
         }
-        .btn:hover { background: #6d0714; }
-        .links { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #f0d5da; }
+        .btn:hover { background: #07464E; }
+        .links { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #D3E0E2; }
         .links h2 { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; margin-bottom: 1rem; }
         .links ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem 1.5rem; }
         .links a { color: var(--bordo); text-decoration: none; font-weight: 600; font-size: .9375rem; }
         .links a:hover { text-decoration: underline; }
         a:focus-visible, .btn:focus-visible { outline: 2px solid var(--ljubicasta); outline-offset: 3px; }
         @media (max-width: 520px) { .links ul { grid-template-columns: 1fr; } .code { font-size: 3.5rem; } }
+            h1, .code { font-family: 'Gabarito', sans-serif; font-size-adjust: .53; }
+        .code { background: none; color: #0A6470; }
+        .links h2 { color: #55585F; letter-spacing: 0; text-transform: none; font-size: 1.05rem; }
+        .btn { box-shadow: 1px 1px #07464E, 2px 2px #07464E, 3px 3px #07464E, 4px 4px #07464E, 5px 5px #07464E; }
     </style>
+    <link rel="stylesheet" href="/dizajn/okvir.css">
+    <script src="/dizajn/okvir.js" defer></script>
 </head>
 <body>
+    <header id="zg">
+        <div class="zg-red">
+            <a href="/" class="o-logo" aria-label="Izrada Web Stranice, početna"><img src="/dizajn/logo.webp" alt="" width="54" height="54"><span>Izrada web<b>Stranice</b></span></a>
+            <nav aria-label="Glavna navigacija">
+                <button type="button" class="zg-dugme" aria-label="Otvori meni" aria-expanded="false" aria-controls="zg-meni"><svg class="crte" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3h18v2.6H1zM1 8.7h18v2.6H1zM1 14.4h18V17H1z"/></svg><svg class="x" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.8 2 10 8.2 16.2 2 18 3.8 11.8 10l6.2 6.2-1.8 1.8-6.2-6.2L3.8 18 2 16.2 8.2 10 2 3.8z"/></svg></button>
+                <ul class="zg-meni" id="zg-meni">
+                    <li><a href="/">Početna</a></li>
+                    <li class="zg-usluge"><a href="/#usluge">Usluge <svg class="zg-strelica" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8 .4 3.4l1.2-1.2L5 5.6l3.4-3.4 1.2 1.2z"/></svg></a>
+                        <ul class="zg-pad">
+                            <li><a href="/izrada-wordpress-stranice/">Izrada WordPress stranice</a></li>
+                            <li><a href="/izrada-web-shopa/">Izrada web shopa</a></li>
+                            <li><a href="/izrada-web-stranica-sarajevo/">Izrada web stranica Sarajevo</a></li>
+                            <li><a href="/izrada-web-stranica-turisticke-agencije/">Stranice za turističke agencije</a></li>
+                            <li><a href="/izrada-web-stranice-za-apartmane/">Stranice za apartmane</a></li>
+                            <li><a href="/redizajn/">Redizajn web stranice</a></li>
+                            <li><a href="/odrzavanje/">Održavanje web stranice</a></li>
+                            <li><a href="/izrada-aplikacije/">Izrada mobilnih aplikacija</a></li>
+                            <li><a href="/seo-optimizacija/">SEO osnove u izradi</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/#portfolio">Radovi</a></li>
+                    <li><a href="/#cijene">Cijene</a></li>
+                    <li><a href="/o-nama/">O nama</a></li>
+                    <li><a href="/baza-znanja/">Baza znanja</a></li>
+                    <li><a href="/kontakt/">Kontakt</a></li>
+                    <li><a href="/kontakt/" class="zg-ponuda">Zatražite ponudu <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7.6 1.2 13.4 7l-5.8 5.8-1.4-1.4L9.6 8H.6V6h9L6.2 2.6z"/></svg></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
     <main class="wrap">
         <div class="code">404</div>
         <h1>Ova stranica ne postoji</h1>
@@ -68,5 +113,60 @@
             </ul>
         </div>
     </main>
+    <footer id="pd">
+        <div class="pd-sir">
+            <div class="pd-mreza">
+                <div class="pd-firma">
+                    <a href="/" class="o-logo" aria-label="Izrada Web Stranice, početna"><img src="/dizajn/logo.webp" alt="" width="62" height="62" loading="lazy"><span>Izrada web<b>Stranice</b></span></a>
+                    <p class="pd-opis">Agencija za web dizajn, izradu web stranica, web shopova i mobilnih aplikacija za firme u Sarajevu i cijeloj BiH.</p>
+                    <p class="pd-mala">Iz naše mreže: <a href="https://kliktura.ba/" rel="noopener">Kliktura</a></p>
+                    <div class="pd-chat">
+                        <a href="https://wa.me/38762514296" target="_blank" rel="noopener" aria-label="WhatsApp" title="Pišite na WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
+                        <a href="viber://chat?number=%2B38762514296" aria-label="Viber" title="Pišite na Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467C1.302 4.187.696 6.7.633 9.817S.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302c.407-.44.972-1.084 1.397-1.58c3.85.326 6.812-.416 7.15-.525c.776-.252 5.176-.816 5.892-6.657c.74-6.02-.36-9.83-2.34-11.546c-.596-.55-3.006-2.3-8.375-2.323c0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017c4.542.02 6.717 1.388 7.222 1.846c1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395c-.28.09-2.882.737-6.153.524c0 0-2.436 2.94-3.197 3.704c-.12.12-.26.167-.352.144c-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895c.054-2.604.543-4.738 1.996-6.173c1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602a.304.304 0 0 0-.004.607c1.624.01 2.946.537 4.028 1.592c1.073 1.046 1.62 2.468 1.633 4.334c.002.167.14.3.307.3a.304.304 0 0 0 .3-.304c-.014-1.984-.618-3.596-1.816-4.764c-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695a.98.98 0 0 0-.616.117l-.01.002c-.43.247-.816.562-1.146.932l-.008.008q-.4.484-.46.948a.6.6 0 0 0-.007.14q0 .205.065.4l.013.01c.135.48.473 1.276 1.205 2.604c.42.768.903 1.5 1.446 2.186q.405.517.87.984l.132.132q.466.463.984.87a15.5 15.5 0 0 0 2.186 1.447c1.328.733 2.126 1.07 2.604 1.206l.01.014a1.3 1.3 0 0 0 .54.055q.466-.055.948-.46c.004 0 .003-.002.008-.005c.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12c-.004 0-.698-.58-1.037-.83q-.54-.383-1.113-.71c-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246c-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248a13 13 0 0 0-.71-1.115a28 28 0 0 0-.83-1.035a.82.82 0 0 0-.502-.297zm4.49.88a.303.303 0 0 0-.018.606c1.16.085 2.017.466 2.645 1.15c.63.688.93 1.524.906 2.57a.306.306 0 0 0 .61.013c.025-1.175-.334-2.193-1.067-2.994c-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63a.305.305 0 0 0-.3.287c-.008.167.12.31.288.32c.523.028.875.175 1.113.422c.24.245.388.62.416 1.164a.304.304 0 0 0 .605-.03c-.03-.644-.215-1.178-.58-1.557c-.367-.378-.893-.574-1.52-.607h-.018z"/></svg></a>
+                        <a href="https://t.me/ibrakaa" target="_blank" rel="noopener" aria-label="Telegram" title="Pišite na Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a>
+                    </div>
+                </div>
+                <div>
+                    <p class="pd-naslov">Usluge</p>
+                    <ul class="pd-lista">
+                        <li><a href="/izrada-wordpress-stranice/">Izrada WordPress stranice</a></li>
+                        <li><a href="/izrada-web-shopa/">Izrada web shopa</a></li>
+                        <li><a href="/izrada-web-stranica-sarajevo/">Izrada web stranica Sarajevo</a></li>
+                        <li><a href="/izrada-web-stranica-turisticke-agencije/">Stranice za turističke agencije</a></li>
+                        <li><a href="/izrada-web-stranice-za-apartmane/">Stranice za apartmane</a></li>
+                        <li><a href="/redizajn/">Redizajn web stranice</a></li>
+                        <li><a href="/odrzavanje/">Održavanje web stranice</a></li>
+                        <li><a href="/izrada-aplikacije/">Izrada mobilnih aplikacija</a></li>
+                        <li><a href="/seo-optimizacija/">SEO osnove u izradi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="pd-naslov">Kompanija</p>
+                    <ul class="pd-lista">
+                        <li><a href="/o-nama/">O nama</a></li>
+                        <li><a href="/#portfolio">Radovi</a></li>
+                        <li><a href="/#cijene">Cijene paketa</a></li>
+                        <li><a href="/#proces">Proces izrade</a></li>
+                        <li><a href="/#faq">Česta pitanja</a></li>
+                        <li><a href="/baza-znanja/">Baza znanja</a></li>
+                        <li><a href="/baza-znanja/koliko-kosta-izrada-web-stranice-u-bih/">Cijena izrade web stranice</a></li>
+                        <li><a href="/politika-privatnosti/">Politika privatnosti</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="pd-naslov">Kontakt</p>
+                    <ul class="pd-lista">
+                        <li><a class="pd-ik" href="/kontakt/#lokacija"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0a6 6 0 0 1 6 6c0 4-6 10-6 10S2 10 2 6a6 6 0 0 1 6-6zm0 3.7a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z"/></svg>Terezija BB, Sarajevo 71000</a></li>
+                        <li><a class="pd-ik" href="tel:+38762514296"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4.6 6.3 5 4.2 6.7a10.6 10.6 0 0 0 5.1 5.1L11 9.7l4.4 1.9-.6 3.2c-.1.5-.5.8-1 .8C6.300 15.600.400 9.700.400 2.200c0-.5.3-.9.8-1z"/></svg>+387 62 514 296</a></li>
+                        <li><a class="pd-ik" href="mailto:info@izradawebstranice.ba"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 2.500h16v1.200L8 9.200 0 3.700zM0 5.700l8 5.500 8-5.500v7.800H0z"/></svg>info@izradawebstranice.ba</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pd-dno">
+                <p>&copy; 2026 Izrada Web Stranice. Sva prava zadržana.</p>
+                <p>Sarajevo, Bosna i Hercegovina</p>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
