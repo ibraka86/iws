@@ -551,10 +551,11 @@
                                 <option value="" disabled selected>Odaberite uslugu...</option>
                                 <option value="Izrada WordPress Stranice">Izrada WordPress stranice</option>
                                 <option value="Izrada Web Shopa">Izrada web shopa (E-commerce)</option>
-                                <option value="SEO Optimizacija">SEO optimizacija</option>
+                                <option value="Web Stranica za Apartmane / Turizam">Web stranica za apartmane / turizam</option>
+                                <option value="SEO Optimizacija">SEO osnove u izradi</option>
                                 <option value="Redizajn Sajta">Redizajn postojećeg sajta</option>
                                 <option value="Održavanje">Održavanje i sigurnost</option>
-                                <option value="Mobilna Aplikacija">Mobilna aplikacija</option>
+                                <option value="Mobilna Aplikacija">Mobilna ili web aplikacija</option>
                                 <option value="Drugo">Drugo / konsultacije</option>
                             </select>
                         </div>
@@ -691,7 +692,7 @@
             <button class="success-modal-close" onclick="closeSuccessModal()" aria-label="Zatvori"><i class="fas fa-times"></i></button>
             <div class="success-modal-icon"><i class="fas fa-check"></i></div>
             <p class="f-naslov" style="font-size:1.4rem;color:var(--text-dark);">Hvala vam!</p>
-            <p>Vaš upit je uspješno poslan. Kontaktiraćemo vas u roku od <strong>48 sati</strong>.</p>
+            <p>Vaš upit je uspješno poslan. Kontaktiraćemo vas u roku od <strong>24 sata</strong>.</p>
             <a href="tel:+38762514296" class="cta-button success-modal-cta"><i class="fas fa-phone-alt" style="margin-right:8px;"></i> Pozovite Odmah</a>
         </div>
     </div>
@@ -726,6 +727,7 @@
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = 'Slanje... <i class="fas fa-spinner fa-spin" style="margin-left:8px;"></i>';
 
+                const selectedService = (form.querySelector('#polje-service') && form.querySelector('#polje-service').value) || 'kontakt';
                 fetch(form.action, {
                     method: 'POST',
                     body: new FormData(form),
@@ -736,6 +738,13 @@
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = originalText;
                     if (data.success) {
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'generate_lead', {
+                                event_category: 'contact_form',
+                                event_label: selectedService,
+                                page_path: location.pathname
+                            });
+                        }
                         form.reset();
                         openSuccessModal();
                     } else {

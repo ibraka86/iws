@@ -129,7 +129,7 @@ section a:not([class]), .red-text { color: var(--g); } section p a:not([class]),
     .section-padding > .container:has(> h2) > * { grid-column: 2; max-width: 46rem !important; }
     .section-padding > .container:has(> h2) > h2 { grid-column: 1; grid-row: 1 / span 12; font-size: 2.1rem; margin: 0; position: sticky; top: 120px; }
     .section-padding > .container:has(> h2) > h2 + * { margin-top: .3rem; }
-    .section-padding > .container:has(> h2) > :is(.problem-solution-wrapper, .grid-cards) { grid-column: 1 / -1; max-width: none !important; margin-top: 2.25rem; }
+    .section-padding > .container:has(> h2) > :is(.problem-solution-wrapper, .grid-cards, .radovi-mreza, .radovi-link) { grid-column: 1 / -1; max-width: none !important; margin-top: 2.25rem; }
 }
 .vrh-traka { margin-top: -110px; padding: calc(110px + 3.6rem) 1.25rem 3rem; background: color-mix(in srgb, var(--b) 22%, #fff); } .vrh-traka > div { max-width: 760px; margin: 0 auto; } .vrh-traka p { margin: 0 !important; color: #55585F !important; }
 /* četiri kartice idu dvije po dvije, bez usamljene u drugom redu */
@@ -193,3 +193,25 @@ footer ul a:hover, .f-col a:hover, .contact-list a:hover { color: var(--na); pad
     .tabela-okvir td[data-n]::before { content: attr(data-n) ': '; font-weight: 700; color: var(--text-dark); }
     .section-padding .tabela-okvir td:first-child a { color: #fff !important; border-bottom: 0; text-decoration: underline; text-decoration-color: rgba(255,255,255,.7) !important; text-underline-offset: 3px; }
 }
+
+/* ===== Prikazi radova na podstranicama usluga ===== */
+.c-g { --c: var(--g); --cd: var(--gd); --cb: var(--gb); }
+.c-a { --c: var(--a); --cd: var(--ad); --cb: var(--ab); }
+.c-b { --c: var(--b); --cd: var(--bd); --cb: var(--bb); }
+.c-s { --c: var(--s); --cd: var(--sd); --cb: var(--sb); }
+.c-t { --c: var(--t); --cd: color-mix(in srgb, var(--t) 70%, #000); --cb: color-mix(in srgb, var(--t) 50%, #000); }
+.radovi-mreza { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
+.radovi-mreza:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rad-kartica { min-width: 0; }
+.rad-kartica .polje { position: relative; aspect-ratio: 16 / 10.4; width: calc(100% - 5px); background: var(--c); overflow: visible; }
+.rad-kartica .polje::before, .rad-kartica .polje::after { content: ''; position: absolute; transform-origin: 0 0; }
+.rad-kartica .polje::before { left: 0; top: 100%; width: 100%; height: 5px; background: var(--cd); transform: skewX(45deg); }
+.rad-kartica .polje::after { left: 100%; top: 0; width: 5px; height: 100%; background: var(--cb); transform: skewY(45deg); }
+.rad-kartica .prozor { position: absolute; left: 6.5%; top: 50%; width: 78%; height: auto; display: block; transform: translateY(-50%); box-shadow: 0 18px 34px -16px rgba(0, 0, 0, .45); }
+.rad-kartica .tel { position: absolute; right: 6.5%; bottom: 7%; width: 20.5%; height: auto; display: block; border: 4px solid #fff; box-shadow: 0 16px 30px -10px rgba(0, 0, 0, .5); transition: transform .35s cubic-bezier(.2, .8, .3, 1); }
+.rad-kartica .polje:hover .tel { transform: translateY(-8px); }
+.rad-opis { padding-top: 1.1rem; }
+.rad-opis h3 { font-size: 1.2rem; margin-bottom: .3rem; color: var(--text-dark); }
+.rad-opis p { font-size: .95rem; color: #3F434B; margin: 0; }
+.radovi-link { margin-top: 1.75rem !important; }
+@media (max-width: 900px) { .radovi-mreza, .radovi-mreza:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; gap: 2rem; } .rad-kartica .tel { border-width: 3px; } }
