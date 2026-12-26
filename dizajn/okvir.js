@@ -25,3 +25,15 @@
   });
   m.addEventListener('change', function () { meni(false); });
 })();
+
+// Jednokratno: posjetiocima koji u kešu još imaju početnu od prije redizajna (24.12.2026.) povuče novu.
+// Može se obrisati poslije februara 2027.
+(function () {
+  if (location.pathname === '/' || !window.fetch) return;
+  try { if (localStorage.getItem('iws-kes')) return; } catch (e) { return; }
+  fetch('/', { cache: 'force-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+    if (t.indexOf('id="zg"') !== -1) return;
+    var l = {}; document.querySelectorAll('#zg a[href^="/"]').forEach(function (a) { l[a.pathname] = 1; }); l['/'] = 1;
+    return Promise.all(Object.keys(l).map(function (p) { return fetch(p, { cache: 'reload' }).then(function (r) { return r.text(); }); }));
+  }).then(function () { localStorage.setItem('iws-kes', '1'); }).catch(function () {});
+})();
