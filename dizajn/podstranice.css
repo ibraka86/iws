@@ -215,3 +215,13 @@ footer ul a:hover, .f-col a:hover, .contact-list a:hover { color: var(--na); pad
 .rad-opis p { font-size: .95rem; color: #3F434B; margin: 0; }
 .radovi-link { margin-top: 1.75rem !important; }
 @media (max-width: 900px) { .radovi-mreza, .radovi-mreza:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; gap: 2rem; } .rad-kartica .tel { border-width: 3px; } }
+
+/* Uski telefoni: kartice u vrhu stranica za gradove i djelatnosti ne smiju širiti stranicu */
+@media (max-width: 480px) {
+    .service-hero-grid > * { min-width: 0; }
+    .okvir[class*="kartica-"] > * { min-width: 0; }
+    .okvir[class*="kartica-"] > :first-child, .okvir[class*="kartica-"] .kn-stavka { flex-wrap: wrap; }
+    .service-hero-section h1 { overflow-wrap: break-word; }
+}
+@media (max-width: 380px) { .service-hero-section .okvir[class*="kartica-"] { padding: 1.2rem 1rem; } }
+@media (max-width: 340px) { .service-hero-section h1 { font-size: 1.85rem !important; } }
